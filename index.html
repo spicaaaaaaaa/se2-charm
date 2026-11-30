@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeBuds SE 2 · Charm — 可替换装饰系统（概念升级）</title>
+<meta name="description" content="在不改变佩戴舒适性的前提下，为 HUAWEI FreeBuds SE 2 设计可替换的耳柄套、盒顶、挂饰与防丢尾巴，并重设计电量灯带与三个系统弹窗。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="defs"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="reticle" aria-hidden="true"><b></b><span></span></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="回到顶部"><b>SE 2</b><span>Charm</span></a>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#audit">01 设计</a>
+      <a href="#lab">02 搭配</a>
+      <a href="#comfort">03 结构</a>
+      <a href="#lost">04 防丢</a>
+      <a href="#power">05 电量</a>
+      <a href="#popups">06 弹窗</a>
+      <a href="#specs">07 规格</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="音效开关" title="音效">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path class="wave" d="M16.5 9.2a4 4 0 0 1 0 5.6M19 7a7.4 7.4 0 0 1 0 10"/><path class="mute" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg>
+      </button>
+      <a class="nav-cta" href="#lab">开始搭配</a>
+    </div>
+  </div>
+</header>
+
+<a class="build-pill" id="buildPill" href="#lab" aria-label="我的搭配">
+  <span class="dot"></span><span>我的搭配</span><b id="pillPrice">¥99</b><em id="pillW">单耳 3.8g</em>
+</a>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="label">HUAWEI FreeBuds SE 2 · 概念升级 / Concept</p>
+      <h1 class="hero-title"><span>SE 2</span><span class="outl">Charm</span></h1>
+      <p class="hero-sub">耳机不变，脾气可换。</p>
+      <p class="hero-desc">保留 3.8g 的轻盈本体、40 小时续航与百元级的亲民定位——只在<b>不碰耳朵的地方</b>，加入一套可替换的装饰系统：耳柄套、盒顶、挂饰与防丢尾巴。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#lab"><span>开始搭配</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="btn ghost" href="#audit"><span>设计思路</span></a>
+      </div>
+      <div class="hero-presets" id="heroPresets" role="group" aria-label="一键换装"></div>
+    </div>
+    <div class="hero-stage" id="heroStage"></div>
+  </div>
+  <div class="wrap hero-meta">
+    <div><b>3.8<small>g</small></b><span>单耳重量 · 本体不变</span></div>
+    <div><b>40<small>h</small></b><span>含盒总续航 · 不变</span></div>
+    <div><b>¥9.9<small>起</small></b><span>单件装饰 · 概念定价</span></div>
+    <div><b>0<small>mm²</small></b><span>贴耳面积改动 · 设计红线</span></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-in" id="marquee"></div></div>
+</section>
+
+<!-- ============ 01 设计 / 产品诊断 ============ -->
+<section class="sec" id="audit">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <div class="c-1-5"><p class="label">01 / Design Logic</p><h2 class="h2">Less,<br>but charming.</h2></div>
+      <div class="c-7-12 reveal"><p class="quote">“最好的升级，是没人觉得你改了耳机——只觉得它更像你。”</p>
+        <p class="sub">我们先承认原机最能打的地方：圆润的半入耳外形、三位数的价格、40 小时续航。升级的所有动作，都围绕六个问题展开，并且<b>只改微小处</b>。</p></div>
+    </div>
+
+    <div class="audit grid">
+      <div class="audit-photo c-1-7 reveal" id="auditPhoto">
+        <img src="assets/colorways.jpg" alt="HUAWEI FreeBuds SE 2 四种配色：陶瓷白、香芋紫、海岛蓝、曜石黑" loading="lazy">
+        <div class="pins" id="pins"></div>
+        <span class="photo-cap">原机 · 陶瓷白 / 香芋紫 / 海岛蓝 / 曜石黑</span>
+      </div>
+      <div class="audit-cards c-7-12 cards" id="cards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 Charm Lab ============ -->
+<section class="sec sec-white" id="lab">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <div class="c-1-6"><p class="label">02 / Charm Lab</p><h2 class="h2">拖一个，<br>试一下。</h2></div>
+      <div class="c-8-12 reveal"><p class="sub">把下方的小东西拖到耳机上，或者点一下。价格、重量实时计算，装饰只出现在耳柄外侧与充电盒上。</p></div>
+    </div>
+
+    <div class="lab grid">
+      <div class="lab-main c-1-8">
+        <div class="lab-stage" id="labStage">
+          <div class="stage-chips" id="colorChips" role="group" aria-label="充电盒配色"></div>
+          <div class="stage-hint"><i></i>点击充电盒可开合</div>
+          <div class="dropzone-tip" id="dropTip">松手即可装上</div>
+        </div>
+        <div class="tray-wrap">
+          <div class="tabs" id="tabs" role="tablist" aria-label="装饰类别"></div>
+          <div class="tray" id="tray"></div>
+          <p class="tray-note" id="trayNote"></p>
+        </div>
+      </div>
+      <aside class="lab-side c-9-12">
+        <div class="card summary">
+          <p class="label">我的搭配 / My Build</p>
+          <div class="sum-price"><span>¥</span><b id="sumPrice">99</b><em>含本体 ¥99 参考价</em></div>
+          <ul class="sum-list" id="sumList"></ul>
+          <div class="meter">
+            <div class="meter-top"><span>单耳重量</span><b id="sumW">3.8 g</b></div>
+            <div class="meter-bar"><i id="meterFill"></i><s></s></div>
+            <div class="meter-foot"><span>3.8g 原机</span><span id="meterState">舒适区</span><span>4.5g 红线</span></div>
+          </div>
+          <ul class="checks">
+            <li>不覆盖出声口</li><li>不覆盖麦克风孔</li><li>贴耳面零改动</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="label">装饰主色 / Accent</p>
+          <div class="swatches" id="accentSw"></div>
+        </div>
+        <div class="card">
+          <p class="label">一键搭配 / Presets</p>
+          <div class="preset-list" id="presetList"></div>
+          <button class="btn dice" id="shuffleBtn"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="3.5"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/><circle cx="12.5" cy="12.5" r="1" fill="currentColor"/><circle cx="12.5" cy="7.5" r="1" fill="currentColor"/><circle cx="7.5" cy="12.5" r="1" fill="currentColor"/></svg><span>随机搭配</span></button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 舒适 / 结构 ============ -->
+<section class="comfort" id="comfort">
+  <div class="comfort-pin">
+    <div class="wrap comfort-grid">
+      <div class="comfort-text">
+        <p class="label">03 / Comfort First</p>
+        <h2 class="h2">不碰耳朵的地方，<br>才可以装饰。</h2>
+        <ol class="steps" id="steps">
+          <li class="on" data-step="0"><b>01</b><div><h3>划出禁区</h3><p>耳包、出声口与贴耳面是舒适度的来源，一毫米都不动。</p></div></li>
+          <li data-step="1"><b>02</b><div><h3>只在耳柄外侧</h3><p>耳柄下段、避开麦克风孔与触控区，给装饰留出一条 0.3mm 的浅槽。</p></div></li>
+          <li data-step="2"><b>03</b><div><h3>拆开看结构</h3><p>硅胶卡扣套 + 装饰件，纯物理卡合，无磁铁、无胶水，可徒手更换。</p></div></li>
+        </ol>
+        <div class="stat-row">
+          <div><b>0</b><span>贴耳面积改动</span></div>
+          <div><b>≤+0.5<small>g</small></b><span>单耳增重</span></div>
+          <div><b>0</b><span>遮挡拾音孔</span></div>
+        </div>
+      </div>
+      <div class="comfort-stage" id="comfortStage"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 防丢 ============ -->
+<section class="sec sec-white lost" id="lost">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <div class="c-1-6"><p class="label">04 / Anti-Lost</p><h2 class="h2">掉了，<br>也找得到。</h2></div>
+      <div class="c-8-12 reveal"><p class="sub">白色耳机掉在白色地面，是最常见的丢失方式。三层办法：<b>显眼的颜色</b>、<b>夜里会亮</b>、<b>根本不落地</b>。点一下“松手”，看三种耳机的命运。</p></div>
+    </div>
+    <div class="lost-ctrl reveal">
+      <button class="btn primary" id="dropBtn"><span>松手 · Drop</span></button>
+      <button class="btn ghost" id="resetDrop"><span>重来</span></button>
+      <label class="switch"><input type="checkbox" id="nightSw"><i></i><span>关灯（夜间模式）</span></label>
+    </div>
+    <div class="lost-grid" id="lostGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 05 电量 ============ -->
+<section class="sec power" id="power">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <div class="c-1-6"><p class="label">05 / Battery at a Glance</p><h2 class="h2">不用掏手机，<br>盒子自己会说。</h2></div>
+      <div class="c-8-12 reveal"><p class="sub">原机只有一颗小灯：绿色可能是 100%，也可能是 30%。我们把<b>盒盖缝隙</b>变成一条五段灯带——按一下，亮几段就是几成电。</p></div>
+    </div>
+    <div class="power-grid grid">
+      <div class="power-stage c-1-7 reveal" id="powerStage"></div>
+      <div class="power-ui c-8-12">
+        <div class="readout"><b id="pwPct">80</b><span>%</span><em id="pwHours">≈ 32 小时</em></div>
+        <input type="range" id="pwRange" min="0" max="100" step="1" value="80" aria-label="电量百分比">
+        <div class="chips" id="pwChips"></div>
+        <div class="power-actions">
+          <button class="btn primary" id="pwPress"><span>按一下侧键</span></button>
+          <button class="btn ghost" id="pwOpen" aria-pressed="false"><span>开盖</span></button>
+          <button class="btn ghost" id="pwCharge" aria-pressed="false"><span>充电中</span></button>
+        </div>
+        <div class="compare">
+          <div class="cmp old"><p class="label">原机 · 单颗 LED</p>
+            <div class="old-led" id="oldLed"><i></i></div>
+            <p>绿 / 红两种状态，看不出具体余量。</p></div>
+          <div class="cmp new"><p class="label">Charm · 缝隙灯带</p>
+            <div class="new-bar" id="newBar"><i></i><i></i><i></i><i></i><i></i></div>
+            <p>五段 × 20%，颜色随电量变化，低电量慢呼吸。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 弹窗 ============ -->
+<section class="sec sec-white popups" id="popups">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <div class="c-1-6"><p class="label">06 / System Popups</p><h2 class="h2">三个时刻，<br>三种表情。</h2></div>
+      <div class="c-8-12 reveal"><p class="sub">配对成功、设备切换、低电量。弹窗里的小盒子就是你搭配出来的那一只——戴着同款猫耳、同款颜色，有表情，会说话。</p></div>
+    </div>
+    <div class="pop-grid grid">
+      <div class="pop-list c-1-5" id="popList"></div>
+      <div class="pop-phone c-6-12 reveal">
+        <div class="seg" id="popMode" role="group" aria-label="对比"><button class="on" data-mode="new">重设计</button><button data-mode="old">系统原版</button></div>
+        <div class="phone" id="phone">
+          <div class="phone-screen">
+            <div class="wall"></div>
+            <div class="status"><span id="clock">11:08</span><span class="sb"><i></i><i></i><i></i></span></div>
+            <div class="lock"><b id="lockTime">11:08</b><span id="lockDate">11月30日 星期一</span></div>
+            <div class="notes"><div class="note"><i></i><div><b>备忘录</b><span>周五把耳机和盒子一起带上</span></div></div></div>
+            <div class="pop-layer" id="popLayer"></div>
+            <div class="home-bar"></div>
+          </div>
+        </div>
+        <div class="pop-dots" id="popDots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 规格 / 价格 ============ -->
+<section class="sec specs" id="specs">
+  <div class="wrap">
+    <div class="sec-head grid">
+      <div class="c-1-6"><p class="label">07 / Specification</p><h2 class="h2">参数与价格</h2></div>
+      <div class="c-8-12 reveal"><p class="sub">左侧为原机公开参数（不变），右侧为 Charm 系统的概念设定。价格均为概念定价，以最终发布为准。</p></div>
+    </div>
+    <div class="spec-grid grid">
+      <div class="c-1-6 reveal">
+        <p class="label">原机 · FreeBuds SE 2（不变）</p>
+        <table class="spec-table" id="specBase"></table>
+      </div>
+      <div class="c-7-12 reveal">
+        <p class="label">Charm 系统 · 概念设定</p>
+        <table class="spec-table" id="specCharm"></table>
+      </div>
+    </div>
+
+    <div class="kit grid">
+      <div class="c-1-5 reveal"><p class="label">Starter Kit</p><h3 class="h3">¥29.9，<br>一次拿全三类。</h3>
+        <p class="sub">耳柄套 × 1 对 + 盒顶 × 1 + 挂饰 × 1。单买合计 ¥35.7，套装更划算。</p></div>
+      <div class="kit-items c-6-12 reveal" id="kitItems"></div>
+    </div>
+
+    <div class="box grid">
+      <div class="c-1-6 reveal"><p class="label">Charm Box · 盲盒</p><h3 class="h3">¥12.9，<br>拆一个惊喜。</h3>
+        <p class="sub">随机一件装饰，3% 概率抽中金色隐藏款。年轻人的小确幸，不贵，但值得期待。</p>
+        <button class="btn primary" id="boxBtn"><span>拆盲盒</span></button>
+      </div>
+      <div class="c-7-12 box-stage reveal" id="boxStage"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><b>SE 2 Charm</b><p>概念设计方案 · 非官方发布</p></div>
+    <p class="fine">本页为基于 HUAWEI FreeBuds SE 2 公开信息的产品升级概念设计，用于展示可替换装饰系统、电量灯带与弹窗重设计的创意方向。原机参数来自公开资料；装饰件价格、重量、结构均为设计设定，不代表官方信息。</p>
+    <a class="btn ghost" href="#top"><span>回到顶部 ↑</span></a>
+  </div>
+</footer>
+
+<div class="fx-layer" id="fx"></div>
+<script src="art.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
