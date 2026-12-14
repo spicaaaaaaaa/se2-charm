@@ -103,6 +103,7 @@
   const railFill  = document.getElementById('railFill');
   const railNum   = document.getElementById('railNum');
   const ambients  = Array.from(document.querySelectorAll('.orb'));
+  const atlasTiles = Array.from(document.querySelectorAll('.atlas-tile')); // 耳挂四款并列画廊
   const COUNT     = scenes.length; // 9 场景
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -122,6 +123,19 @@
     const scrollTop = window.scrollY - scrolly.offsetTop;
     const pos = clamp(scrollTop / vh, 0, COUNT - 1);
     const active = Math.round(pos);
+
+    // 耳挂四款并列画廊：随场景滚动进度错落入场（每张卡片按 --i 递延）
+    if (atlasTiles.length) {
+      const d4 = clamp(pos - 4, -1, 1);           // scene-4 的相对进度
+      // 场景进入视野（d4 从 -1→0）时逐渐浮现，到达中心 d4=0 时四卡全部铺满
+      const reveal = clamp((d4 + 1) / 0.95, 0, 1);
+      atlasTiles.forEach((tile) => {
+        const i = +(tile.dataset.i || tile.style.getPropertyValue('--i') || 0);
+        const local = clamp((reveal - i * 0.10) / 0.70, 0, 1); // 阶梯延迟
+        const v = local.toFixed(3);
+        if (tile._reveal !== v) { tile._reveal = v; tile.style.setProperty('--reveal', v); }
+      });
+    }
 
     scenes.forEach((scene, i) => {
       const d = pos - i;
@@ -269,6 +283,29 @@
       window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   });
+
+  /* ---- 产品线下拉子菜单：点击展开（触屏）/ hover 展开（桌面），点击项或外部关闭 ---- */
+  (function initNavDropdown() {
+    const group = document.getElementById('navGroup');
+    const trigger = document.getElementById('navGroupTrigger');
+    if (!group || !trigger) return;
+    let open = false;
+    function setOpen(v) {
+      open = v;
+      group.classList.toggle('is-open', v);
+      trigger.setAttribute('aria-expanded', String(v));
+    }
+    // 点击触发器：阻止默认锚点跳转，仅切换菜单（子项仍各自跳转）
+    trigger.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); setOpen(!open); });
+    // 点击子项后收起
+    group.querySelectorAll('.nav-drop a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    // 点击外部关闭
+    document.addEventListener('click', (e) => { if (open && !group.contains(e.target)) setOpen(false); });
+    // Esc 关闭
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { setOpen(false); trigger.focus(); } });
+    // 桌面 hover 离开时同步 aria（CSS 负责视觉，这里只维护状态）
+    group.addEventListener('mouseleave', () => { if (open) setOpen(false); });
+  })();
 
   /* ==========================================================
      1.5 序章图片 3D 翻转卡片
@@ -796,7 +833,7 @@
     const cb = charmBtn(item.charm); if (cb) swapImg(previewHook, cb.dataset.img);
     syncView();
     if (card) { card.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'cubic-bezier(.34,1.56,.64,1)' }); }
-    const scene = document.getElementById('scene-4');
+    const scene = document.getElementById('scene-8');
     if (scene) {
       suppressSnap(reduceMotion ? 60 : 1100);
       scene.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -827,6 +864,71 @@
   // 初始化：默认带链，左侧耳机壳显示为"壳+链"合体图
   if (previewCase) { previewCase.classList.add('has-chain'); const img = previewCase.querySelector('img'); if (img) img.src = caseSrc(); }
   syncView();
+
+  /* ---------- 站内模拟结账 ---------- */
+  (function initCheckout() {
+    const modal = el('checkoutModal');
+    const checkoutBtn = el('checkoutBtn');
+    const stripCta = el('checkoutStripCta');
+    const confirmBtn = el('checkoutConfirm');
+    const list = el('checkoutList');
+    const totalEl = el('checkoutTotal');
+    const stateBox = el('checkoutState');
+    const doneBox = el('checkoutDone');
+    if (!modal) return;
+
+    let lastFocus = null;
+
+    function buildList() {
+      if (!list) return;
+      const cb = charmBtn(state.charm);
+      const charmCn = cb ? cb.dataset.cn : '秩序';
+      const rows = [
+        { name: 'FreeBuds SE 2 耳机保护壳 · ' + CASE_NAME[state.color], price: CASE_PRICE },
+        { name: '耳挂配饰 · ' + charmCn, price: CHARM_PRICE }
+      ];
+      if (state.chain) rows.push({ name: '流苏耳机链', price: CHAIN_PRICE });
+      list.innerHTML = '';
+      rows.forEach((r) => {
+        const li = document.createElement('li');
+        const n = document.createElement('span'); n.textContent = r.name;
+        const p = document.createElement('strong'); p.textContent = '¥ ' + r.price.toFixed(1);
+        li.appendChild(n); li.appendChild(p); list.appendChild(li);
+      });
+      if (totalEl) totalEl.textContent = '¥ ' + (state.chain ? BUNDLE_PRICE : DUO_PRICE).toFixed(1);
+    }
+
+    function open(e) {
+      if (e) e.preventDefault();
+      lastFocus = document.activeElement;
+      buildList();
+      if (stateBox) stateBox.hidden = false;
+      if (doneBox) doneBox.hidden = true;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('is-checkout-open');
+      if (confirmBtn) setTimeout(() => confirmBtn.focus(), 40);
+    }
+    function close() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('is-checkout-open');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    if (checkoutBtn) checkoutBtn.addEventListener('click', open);
+    if (stripCta) stripCta.addEventListener('click', open);
+    modal.querySelectorAll('[data-checkout-close]').forEach((b) => b.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+    });
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', () => {
+        if (stateBox) stateBox.hidden = true;
+        if (doneBox) { doneBox.hidden = false; const a = doneBox.querySelector('.checkout-modal__vmall'); if (a) setTimeout(() => a.focus(), 40); }
+      });
+    }
+  })();
 
   /* ==========================================================
      5. 04 功能卡片：点击展开详情（手风琴 + 进入内容动画）
@@ -1005,248 +1107,20 @@
   enhanceGlassPanels();
 
   /* ==========================================================
-     7. 01 款式图鉴：展开/收起 + 拖拽/滑动 + 点击卡片进入款式详情
+     7. 01 款式图鉴：四宫格并列（滚动错落入场）+ 点击放大进入款式详情
         ========================================================== */
-  const atlasShell  = el('atlasShell');
-  const atlasToggle = el('atlasToggle');
-  const atlasDeck   = el('atlasDeck');
-  const atlasViewport = el('atlasViewport');
-  const atlasTrack  = el('atlasTrack');
-  const atlasDots   = el('atlasDots');
-  const atlasPrev   = el('atlasPrev');
-  const atlasNext   = el('atlasNext');
-  const atlasCards  = Array.from(document.querySelectorAll('.atlas-card'));
+  /* ==========================================================
+     7. 01 款式图鉴：四宫格并列（滚动错落入场）+ 点击放大进入款式详情
+        ========================================================== */
   const atlasDetail = el('atlasDetail');
   const detailPanels = Array.from(document.querySelectorAll('.atlas-detail__panel'));
   const detailPos   = el('atlasDetailPos');
 
-  if (atlasShell && atlasToggle && atlasViewport && atlasCards.length) {
-    /* ----------------------------------------------------------
-       环形旋转木马（CircularCarousel 原生转译）
-       - 卡片外观/内容不变，仅把横向滚动改为绕 Y 轴的 3D 环形旋转
-       - 状态机：angle 当前角度 / target 目标角度 / velocity 角速度
-       - drift 自动漂移、拖拽甩动、弹簧归位、hover 暂停、点击聚焦
-       ---------------------------------------------------------- */
-    let aIndex = 0; // 当前正对镜头的一款
-    let dragging = false, dragStartX = 0, dragMoved = 0, dragStartAngle = 0;
-    let suppressClick = false; // 拖拽后抑制误触发的 click
-
-    const COUNT_C = atlasCards.length;
-    const STEP = 360 / COUNT_C;             // 每款间隔角度
-    const RADIUS = 300;                     // 环半径（与 .atlas-track translateZ(-300px) 对应）
-    const SPRING = 118;                     // 弹簧刚度
-    const DAMPING = 2 * Math.sqrt(SPRING);  // 临界阻尼
-    const DRIFT_SPEED = 7;                  // drift 角速度（度/秒）
-    const SETTLE_SPEED = 9;
-    const TO_RAD = Math.PI / 180;
-
-    const state = {
-      angle: 0, target: null, velocity: 0,
-      last: 0, raf: 0, visible: false,
-      hover: false, drag: false,
-      yaw: 0, pitch: 0, pointerX: 0, pointerY: 0, pointerIn: false
-    };
-
-    const wrap = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
-    const nearestAngle = (a) => Math.round(a / STEP) * STEP;
-
-    // 生成指示点
-    atlasCards.forEach((card, i) => {
-      const dot = document.createElement('button');
-      dot.className = 'atlas-dot' + (i === aIndex ? ' is-active' : '');
-      dot.type = 'button';
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', card.dataset.cn || ('款式 ' + (i + 1)));
-      dot.setAttribute('aria-selected', i === aIndex ? 'true' : 'false');
-      dot.addEventListener('click', () => scrollToCard(i));
-      atlasDots && atlasDots.appendChild(dot);
-    });
-    const dots = Array.from(atlasDots ? atlasDots.children : []);
-
-    // 转到第 i 款：把最近等价角度设为目标，由弹簧平滑归位
-    function scrollToCard(i) {
-      aIndex = ((i % COUNT_C) + COUNT_C) % COUNT_C;
-      const desired = -aIndex * STEP;
-      // 选取与当前角度最接近的等价角度，避免绕远路
-      state.target = desired + 360 * Math.round((state.angle - desired) / 360);
-      state.velocity = 0;
-      wake();
-      syncActive();
-    }
-
-    function syncActive() {
-      atlasCards.forEach((c, i) => c.classList.toggle('is-active', i === aIndex));
-      dots.forEach((d, i) => {
-        d.classList.toggle('is-active', i === aIndex);
-        d.setAttribute('aria-selected', i === aIndex ? 'true' : 'false');
-      });
-    }
-
-    // 每帧物理推进
-    function advance(dt) {
-      if (reduceMotion) { state.angle = state.target ?? state.angle; state.target = null; return; }
-      const paused = state.hover || state.drag;
-      if (state.drag) {
-        // 拖拽中角度由指针直接控制，速度在 pointermove 里采样
-      } else if (state.target !== null) {
-        let remaining = dt;
-        while (remaining > 0) {
-          const h = Math.min(remaining, 1 / 240);
-          const accel = SPRING * (state.target - state.angle) - DAMPING * state.velocity;
-          state.velocity += accel * h;
-          state.angle += state.velocity * h;
-          remaining -= h;
-        }
-        if (Math.abs(state.target - state.angle) < 0.004 && Math.abs(state.velocity) < 0.03) {
-          state.angle = state.target; state.velocity = 0; state.target = null;
-        }
-      } else {
-        // 惯性衰减 + drift 巡航
-        const cruise = paused ? 0 : DRIFT_SPEED;
-        const tau = 0.18 + 0.6 * 1.5;
-        state.velocity += (cruise - state.velocity) * (1 - Math.exp(-dt / tau));
-        state.angle += state.velocity * dt;
-        if (cruise === 0 && Math.abs(state.velocity) < SETTLE_SPEED) {
-          state.target = nearestAngle(state.angle);
-        }
-      }
-      // 指针视差
-      const ease = 1 - Math.exp(-dt / 0.35);
-      const aimYaw = state.pointerIn ? state.pointerX * 6 : 0;
-      const aimPitch = state.pointerIn ? -state.pointerY * 4 : 0;
-      state.yaw += (aimYaw - state.yaw) * ease;
-      state.pitch += (aimPitch - state.pitch) * ease;
-    }
-
-    // 每帧渲染：环旋转 + 每卡就位 + 深度淡出
-    function render() {
-      const angle = state.angle;
-      if (atlasTrack) {
-        atlasTrack.style.transform = `translateZ(${-RADIUS}px) rotateX(${state.pitch}deg) rotateY(${angle + state.yaw}deg)`;
-      }
-      atlasCards.forEach((card, i) => {
-        const base = i * STEP;
-        card.style.transform = `rotateY(${base}deg) translateZ(${RADIUS}px)`;
-        const world = wrap(base + angle);
-        const facing = Math.cos(world * TO_RAD);
-        // depthFade：转向侧后方时淡入背景色
-        const fade = 0.62 * Math.pow((1 - facing) / 2, 1.25);
-        card.style.setProperty('--cc-depth', fade.toFixed(3));
-        card.style.zIndex = String(Math.round(facing * 100) + 100);
-      });
-      // 同步当前正对镜头的一款：弹簧飞行中用目标角度，避免指示点被中间态覆盖
-      const refAngle = state.target !== null ? state.target : state.angle;
-      const idx = ((Math.round(-refAngle / STEP) % COUNT_C) + COUNT_C) % COUNT_C;
-      if (idx !== aIndex) { aIndex = idx; syncActive(); }
-    }
-
-    function frame(now) {
-      state.raf = 0;
-      const dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 1 / 60;
-      state.last = now;
-      advance(dt);
-      render();
-      // 非拖拽/非弹簧时仍需持续 drift，因此只要可见就保持 rAF
-      if (state.visible && !document.hidden) state.raf = requestAnimationFrame(frame);
-    }
-    function wake() {
-      if (!state.raf && state.visible && !document.hidden) {
-        state.last = 0;
-        state.raf = requestAnimationFrame(frame);
-      }
-    }
-    function start() {
-      state.visible = true; wake();
-    }
-    function stop() {
-      state.visible = false;
-      if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
-      state.last = 0;
-    }
-
-    // 场景可见性：只在图鉴展开时跑动画
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting && atlasShell.classList.contains('is-open')) start();
-          else stop();
-        });
-      }, { threshold: 0.15 }).observe(atlasShell);
-    }
-
-    function setOpen(on) {
-      atlasShell.classList.toggle('is-open', on);
-      atlasToggle.setAttribute('aria-expanded', String(on));
-      atlasDeck && atlasDeck.setAttribute('aria-hidden', String(!on));
-      const label = atlasToggle.querySelector('.atlas-toggle__label');
-      if (label) label.textContent = on ? '收起款式图鉴' : '展开款式图鉴';
-      if (on) {
-        // 展开后对准当前款并启动环形动画
-        setTimeout(() => {
-          state.angle = -aIndex * STEP; state.velocity = 0; state.target = null;
-          render(); start();
-        }, reduceMotion ? 0 : 200);
-      } else stop();
-    }
-    atlasToggle.addEventListener('click', () => setOpen(!atlasShell.classList.contains('is-open')));
-    atlasPrev && atlasPrev.addEventListener('click', () => scrollToCard(aIndex - 1));
-    atlasNext && atlasNext.addEventListener('click', () => scrollToCard(aIndex + 1));
-
-    // 指针拖拽：水平位移映射为环形角度
-    const perPixel = 180 / (Math.PI * RADIUS);
-    let lastX = 0, lastT = 0;
-    atlasViewport.addEventListener('pointerdown', (e) => {
-      dragging = true; state.drag = true; dragMoved = 0;
-      dragStartX = lastX = e.clientX;
-      dragStartAngle = state.angle;
-      lastT = performance.now();
-      state.velocity = 0; state.target = null;
-      atlasViewport.classList.add('is-dragging');
-      wake();
-    });
-    atlasViewport.addEventListener('pointermove', (e) => {
-      if (state.pointerIn) {
-        const r = atlasViewport.getBoundingClientRect();
-        state.pointerX = (e.clientX - r.left) / r.width * 2 - 1;
-        state.pointerY = (e.clientY - r.top) / r.height * 2 - 1;
-      }
-      if (!dragging) return;
-      const dx = e.clientX - dragStartX;
-      dragMoved = Math.abs(dx);
-      state.angle = dragStartAngle - dx * perPixel;
-      const now = performance.now();
-      const dtm = (now - lastT) / 1000;
-      if (dtm > 0) state.velocity = -((e.clientX - lastX) * perPixel) / dtm;
-      lastX = e.clientX; lastT = now;
-      render();
-    });
-    const endDrag = () => {
-      if (!dragging) return;
-      dragging = false; state.drag = false;
-      atlasViewport.classList.remove('is-dragging');
-      if (dragMoved > 6) {
-        suppressClick = true;
-        // 甩动惯性：速度衰减后吸附到最近卡片
-        if (!reduceMotion) {
-          state.target = nearestAngle(state.angle + state.velocity * 0.12);
-          state.velocity *= 0.6;
-        } else {
-          state.target = nearestAngle(state.angle);
-        }
-        setTimeout(() => { suppressClick = false; }, 80);
-      }
-      wake();
-    };
-    atlasViewport.addEventListener('pointerup', endDrag);
-    atlasViewport.addEventListener('pointercancel', endDrag);
-    document.addEventListener('pointerup', endDrag);
-
-    // hover 暂停 / 指针视差
-    atlasViewport.addEventListener('pointerenter', () => { state.hover = true; state.pointerIn = true; wake(); });
-    atlasViewport.addEventListener('pointerleave', () => { state.hover = false; state.pointerIn = false; });
-
+  if (atlasDetail && detailPanels.length) {
     /* ---- 款式详情子页面：点击进入 / 返回 / 上下切换 / ESC ---- */
     let detailIndex = -1;
+    let lastTile = null; // 记录触发详情的卡片，返回时把焦点还给它
+
     // 详情打开期间拦截背景滚动：不动 body 布局（避免重排重置 scrollY），
     // 只允许详情内容自身滚动，到边界后阻止穿透。
     function blockBackdropScroll(e) {
@@ -1279,12 +1153,13 @@
       window.removeEventListener('touchstart', onTouchStart, true);
       window.removeEventListener('touchmove', onTouchMove, true);
     }
-    function openDetail(key) {
+
+    function openDetail(key, tile) {
       if (!atlasDetail || !detailPanels.length) return;
       let idx = detailPanels.findIndex(p => p.dataset.key === key);
       if (idx < 0) idx = 0;
       detailIndex = idx;
-      stop(); // 详情覆盖期间暂停环形动画
+      if (tile) lastTile = tile;
       detailPanels.forEach((p, i) => p.classList.toggle('is-active', i === idx));
       if (detailPos) detailPos.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(detailPanels.length).padStart(2, '0');
       lockPage();
@@ -1303,9 +1178,7 @@
       document.body.classList.remove('is-detail-open');
       detailIndex = -1;
       unlockPage();
-      if (atlasShell.classList.contains('is-open')) start(); // 返回图鉴后恢复环形动画
-      const toggle = atlasToggle;
-      if (toggle) toggle.focus({ preventScroll: true });
+      if (lastTile && lastTile.focus) lastTile.focus({ preventScroll: true });
     }
     function stepDetail(dir) {
       if (detailIndex < 0) return;
@@ -1318,13 +1191,91 @@
       if (sc) sc.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
 
-    // 点击卡片进入（拖拽时不触发）
-    atlasCards.forEach((card) => {
-      card.addEventListener('click', () => {
-        if (suppressClick || dragging) return;
-        openDetail(card.dataset.key);
+    /* ---- 点击放大过渡：从被点卡片放大铺满，再平滑交叉淡入详情 ----
+       性能要点：全程只改 transform / opacity（GPU 合成，不触发重排重绘），
+       并用两段重叠的动画代替串行等待，消除"放大→停顿→淡入"的卡顿感。 ---- */
+    function zoomIntoDetail(tile) {
+      const key = tile.dataset.key;
+      if (reduceMotion || !tile.getBoundingClientRect) { openDetail(key, tile); return; }
+      const r = tile.getBoundingClientRect();
+      const img = tile.querySelector('img');
+      const accent = tile.style.getPropertyValue('--card-accent') || '#8fb9c9';
+      const soft = tile.style.getPropertyValue('--card-soft') || '#dbe9ee';
+      const vw = window.innerWidth, vh = window.innerHeight;
+
+      // 分两层，全程只改 transform / opacity（GPU 合成，不触发重排）：
+      //  ① 背景层 bg：从卡片矩形非等比铺满到全屏（纯色渐变，拉伸看不出）；
+      //  ② 产品图层 media：从卡片内的图位置等比放大并居中，保持产品比例不变形。
+      const bg = document.createElement('div');
+      bg.className = 'atlas-zoom';
+      bg.style.setProperty('--card-accent', accent);
+      bg.style.setProperty('--card-soft', soft);
+      bg.style.width = r.width + 'px';
+      bg.style.height = r.height + 'px';
+      document.body.appendChild(bg);
+
+      let media = null;
+      if (img) {
+        const ir = img.getBoundingClientRect();
+        media = document.createElement('div');
+        media.className = 'atlas-zoom-media';
+        const clone = img.cloneNode(true);
+        clone.className = 'atlas-zoom-media__img';
+        media.appendChild(clone);
+        const label = document.createElement('span');
+        label.className = 'atlas-zoom__label';
+        label.textContent = tile.querySelector('.atlas-tile__cn')
+          ? tile.querySelector('.atlas-tile__cn').textContent : '';
+        media.appendChild(label);
+        media.style.width = ir.width + 'px';
+        media.style.height = ir.height + 'px';
+        document.body.appendChild(media);
+        // 图片层目标：等比放大到视口高度的 46%，水平垂直居中
+        const targetH = vh * 0.46;
+        const s = targetH / ir.height;
+        const tx = (vw - ir.width * s) / 2;
+        const ty = (vh - ir.height * s) / 2;
+        media._target = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+      }
+
+      // 起点：bg 平移到卡片左上角；media 平移到卡片内图片的视口坐标，scale=1
+      bg.style.transform = `translate3d(${r.left}px, ${r.top}px, 0) scale(1)`;
+      if (media) {
+        const ir = img.getBoundingClientRect();
+        media.style.transform = `translate3d(${ir.left}px, ${ir.top}px, 0) scale(1)`;
+      }
+      // 背景层目标：平移到视口左上、非等比放大铺满（+4% 盖边）
+      const scaleX = (vw / r.width) * 1.04;
+      const scaleY = (vh / r.height) * 1.04;
+      const bgTarget = `translate3d(0px, 0px, 0) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`;
+
+      // 双 rAF：确保起点样式已提交，再触发过渡
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        bg.style.transform = bgTarget;
+        bg.classList.add('is-zoomed');
+        if (media) { media.style.transform = media._target; media.classList.add('is-zoomed'); }
+      }));
+
+      // 交叉过渡：放大进行到约 60% 就打开详情，让详情有更充分的淡入时间；
+      // 放大层铺满后再淡出时，详情已接近完全显示，两层无缝接力消除串行停顿。
+      const ZOOM_MS = 440;
+      setTimeout(() => openDetail(key, tile), Math.round(ZOOM_MS * 0.60));
+      setTimeout(() => {
+        bg.classList.add('is-fading');
+        if (media) media.classList.add('is-fading');
+        setTimeout(() => { bg.remove(); if (media) media.remove(); }, 200);
+      }, ZOOM_MS + 30);
+    }
+
+    // 四宫格：点击 / 回车进入详情（带放大过渡）
+    const atlasTiles = Array.from(document.querySelectorAll('.atlas-tile'));
+    atlasTiles.forEach((tile) => {
+      tile.addEventListener('click', () => zoomIntoDetail(tile));
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoomIntoDetail(tile); }
       });
     });
+
     const backBtn = el('atlasDetailBack');
     if (backBtn) backBtn.addEventListener('click', closeDetail);
     const prevBtn = el('atlasDetailPrev');
@@ -1337,16 +1288,6 @@
       else if (e.key === 'ArrowRight') { e.preventDefault(); stepDetail(1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); stepDetail(-1); }
     });
-
-    // 键盘方向键
-    atlasViewport.setAttribute('tabindex', '0');
-    atlasViewport.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); scrollToCard(aIndex + 1); }
-      if (e.key === 'ArrowLeft')  { e.preventDefault(); scrollToCard(aIndex - 1); }
-    });
-
-    syncActive();
-    render(); // 初始就位：四卡按环形分布，而非堆叠在原点
   }
 
   /* ==========================================================
@@ -1549,7 +1490,9 @@
     const LEAVE_HI = 1.7; // 向下离开阈值
 
     let started = false;    // 本次进入是否已触发播放
-    let userMuted = false;  // 用户主动静音
+    // 默认静音：浏览器自动播放策略下，有声自动播放会被拦截导致黑屏/无画面。
+    // 静音可保证视频必定起播、画面可见（配合 poster）；声音由声音按钮主动开启。
+    let userMuted = true;
     let audioUnlocked = false;
     let gen = 0;            // 代际标记：离开场景后作废未完成的 play promise
     const inZone = () => { const p = posOf(); return p >= ENTER && p < LEAVE_HI; };
@@ -1578,7 +1521,7 @@
 
     function tryPlay() {
       const myGen = gen;
-      video.muted = userMuted; // 默认有声，追求 BGM 同步
+      video.muted = userMuted; // 默认静音确保起播可见；用户点声音按钮后恢复声音
       let p;
       try { p = video.play(); } catch (_) { p = null; }
       if (p && typeof p.then === 'function') {

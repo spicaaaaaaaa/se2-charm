@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "FreeBuds SE2 · Charm Collection",
+  "short_name": "SE2 Charm",
+  "description": "共生 · 感知 · 秩序 · 开拓 —— FreeBuds SE2 Charm 可佩戴的艺术配饰",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f4",
+  "theme_color": "#8fb9c9",
+  "categories": ["shopping", "lifestyle", "photo"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "开始搭配",
+      "short_name": "搭配",
+      "description": "进入搭配与结账界面",
+      "url": "./index.html#scene-8",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "影片",
+      "short_name": "影片",
+      "description": "观看产品影片",
+      "url": "./index.html#scene-1",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

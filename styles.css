@@ -43,12 +43,12 @@ img{display:block;width:100%;height:100%;object-fit:contain}
 .brand-mark span{color:#9bb9c6}
 .brand-text{font-size:12px;letter-spacing:.14em;font-weight:500}
 .brand-text em{font-style:normal;color:var(--ink-soft);font-weight:400}
-.topnav{display:flex;gap:8px;align-items:center}
+.topnav{display:flex;gap:clamp(10px,1.15vw,16px);align-items:center;justify-content:center}
 /* 顶部菜单：每项液态玻璃按钮背景（复用 lg-glass 折射 + 高光体系） */
 .topnav a.navchip{
-  font-family:var(--font-cn);position:relative;overflow:hidden;
-  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
-  min-width:62px;padding:8px 13px;border-radius:14px;
+  font-family:var(--font-cn);position:relative;overflow:hidden;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:78px;min-width:78px;padding:8px 8px;border-radius:14px;
   color:var(--ink-soft);line-height:1.1;
   transition:color .35s var(--ease),transform var(--panel-open-dur) var(--panel-ease),
              background var(--panel-open-dur) var(--panel-ease);
@@ -56,13 +56,59 @@ img{display:block;width:100%;height:100%;object-fit:contain}
 .navchip__cn{font-size:12px;letter-spacing:.16em;font-weight:500;white-space:nowrap}
 .navchip__en{font-family:var(--font-en);font-size:8px;letter-spacing:.22em;color:var(--ink-soft);opacity:.72;margin-top:3px;white-space:nowrap}
 .topnav a.navchip::after{
-  content:"";position:absolute;left:13px;right:13px;bottom:5px;height:1px;
+  content:"";position:absolute;left:14px;right:14px;bottom:5px;height:1px;
   background:var(--ink);transform:scaleX(0);transform-origin:left center;
   transition:transform .4s var(--ease);
 }
 .topnav a.navchip:hover,.topnav a.navchip.active{color:var(--ink);transform:translateY(-2px);background:var(--lg-glass-bg-strong)}
 .topnav a.navchip:hover .navchip__en,.topnav a.navchip.active .navchip__en{color:var(--ink);opacity:.9}
 .topnav a.navchip.active::after{transform:scaleX(1)}
+
+/* 产品：下拉子菜单（耳机壳 / 耳机链 / 耳机挂 收进此栏目） */
+.nav-group{position:relative;display:flex}
+/* 产品按钮与其它导航等宽：caret 绝对定位到按钮右上角，不撑开按钮 */
+.navchip--product{position:relative}
+.navchip__caret{
+  position:absolute;top:8px;right:9px;
+  font-style:normal;font-family:var(--font-en);font-size:10px;line-height:1;
+  display:inline-block;color:var(--ink-soft);
+  transition:transform var(--panel-open-dur) var(--panel-ease);
+}
+.nav-group.is-open .navchip__caret,
+.nav-group:hover .navchip__caret{transform:rotate(180deg)}
+/* hover 桥接：覆盖触发按钮与下拉之间的空隙，避免鼠标移动时菜单闪退 */
+.nav-group::before{content:"";position:absolute;left:0;right:0;top:100%;height:16px}
+/* 特异性高于 .lg-glass，避免其 position:relative 覆盖 absolute 导致菜单参与 flex 布局 */
+.nav-group > .nav-drop{
+  position:absolute;top:calc(100% + 13px);left:50%;
+  transform:translateX(-50%) translateY(-6px) scale(.97);
+  transform-origin:top center;
+  min-width:148px;padding:6px;display:flex;flex-direction:column;gap:2px;
+  border-radius:14px;z-index:70;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity var(--panel-open-dur) var(--panel-ease),
+             transform var(--panel-open-dur) var(--panel-ease),
+             visibility var(--panel-open-dur) var(--panel-ease);
+}
+.nav-group:hover .nav-drop,
+.nav-group.is-open .nav-drop,
+.nav-group:focus-within .nav-drop{
+  opacity:1;visibility:visible;pointer-events:auto;
+  transform:translateX(-50%) translateY(0) scale(1);
+}
+.nav-drop a{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:8px 11px;border-radius:10px;white-space:nowrap;
+  font-family:var(--font-cn);font-size:12px;letter-spacing:.1em;color:var(--ink-soft);
+  transition:background .28s var(--ease),color .28s var(--ease);
+}
+.nav-drop a em{font-family:var(--font-en);font-style:normal;font-size:8px;letter-spacing:.2em;opacity:.65}
+.nav-drop a:hover,.nav-drop a:focus-visible{background:var(--lg-glass-bg-strong);color:var(--ink)}
+.nav-drop a.active{background:rgba(70,96,110,.9);color:var(--stage-on-accent)}
+.nav-drop a.active em{opacity:.85}
+.nav-drop a:focus-visible{outline:2px solid var(--stage-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.navchip__caret,.nav-drop{transition:none}}
+@media (prefers-reduced-transparency:reduce){.nav-drop{background:rgba(248,250,251,.96)}}
 .topbar-cta{
   font-family:var(--font-cn);font-size:12px;letter-spacing:.12em;
   border:1px solid var(--line);border-radius:40px;padding:11px 20px;
@@ -179,6 +225,33 @@ img{display:block;width:100%;height:100%;object-fit:contain}
 }
 .intro-desc b{font-weight:500;color:var(--ink)}
 .br-desktop{display:block}
+/* 封面产品说明：明确本店售卖的三件配饰，消除"这网站卖什么"的疑惑 */
+.intro-products{
+  margin-top:26px;padding:15px 18px 13px;border-radius:18px;max-width:600px;
+}
+.intro-products__head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.intro-products__label{
+  font-family:var(--font-cn);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+}
+.intro-products__label::before{content:"";width:16px;height:1px;background:var(--accent)}
+.intro-products__fit{font-family:var(--font-cn);font-size:10px;letter-spacing:.08em;color:var(--ink-soft);opacity:.85}
+.intro-products__list{display:flex;flex-direction:column}
+.intro-product{
+  display:flex;align-items:center;gap:12px;padding:8px 2px;
+  border-bottom:1px solid rgba(38,50,58,.1);
+  transition:padding-left .3s var(--ease),color .3s var(--ease);
+}
+.intro-product:last-child{border-bottom:none}
+.intro-product:hover{padding-left:8px}
+.intro-product__no{font-family:var(--font-en);font-size:10px;letter-spacing:.1em;color:var(--accent);flex:0 0 auto}
+.intro-product__name{font-family:var(--font-cn);font-size:13px;letter-spacing:.08em;color:var(--ink);flex:1}
+.intro-product__arrow{font-family:var(--font-en);font-size:14px;color:var(--ink-soft);flex:0 0 auto;transition:transform .3s var(--ease),color .3s var(--ease)}
+.intro-product:hover .intro-product__arrow{transform:translate(2px,-2px);color:var(--ink)}
+.intro-products__note{
+  margin:10px 0 0;font-family:var(--font-cn);font-size:10px;line-height:1.6;
+  color:var(--ink-soft);opacity:.85;letter-spacing:.04em;
+}
 .intro-visual{flex:0 1 40%;position:relative;height:66vh;display:flex;align-items:center;justify-content:center}
 .intro-image-wrap{
   width:100%;height:100%;border-radius:4px;overflow:hidden;
@@ -350,7 +423,13 @@ img{display:block;width:100%;height:100%;object-fit:contain}
   font-weight:200;line-height:1.15;letter-spacing:.08em;margin:8px 0 16px;
 }
 .outro-en{font-size:12px;letter-spacing:.4em;color:var(--ink-soft);margin-bottom:44px}
-.outro-grid{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.outro-grid{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.outro-buy{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:4px}
+.outro-price{display:flex;flex-direction:column;align-items:center;gap:2px}
+.outro-price>span{font-family:var(--font-cn);font-size:11px;letter-spacing:.18em;color:var(--ink-soft)}
+.outro-price strong{font-family:var(--font-en);font-size:clamp(30px,4vw,48px);font-weight:200;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.outro-price small{font-family:var(--font-cn);font-size:10px;letter-spacing:.05em;color:var(--ink-soft);opacity:.78}
+.outro-price small.outro-price__note{margin-top:3px;opacity:.62;letter-spacing:.1em}
 .outro-item{
   width:150px;background:rgba(255,255,255,.45);backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);
@@ -396,7 +475,15 @@ img{display:block;width:100%;height:100%;object-fit:contain}
   .intro-title{height:clamp(96px,26vw,150px);margin-bottom:16px}
   .eyebrow{font-size:9px;letter-spacing:.14em;gap:8px;margin-bottom:22px;flex-wrap:nowrap;white-space:nowrap}
   .eyebrow .line{width:20px}
-  .intro-visual{flex:0 0 auto;height:38vh;width:100%}
+  .intro-visual{flex:0 0 auto;height:34vh;width:100%}
+  .intro-products{margin-top:16px;padding:11px 14px 10px}
+  .intro-products__head{margin-bottom:4px}
+  .intro-products__label{font-size:10px}
+  .intro-products__fit{font-size:9px}
+  .intro-product{padding:5px 2px;gap:9px}
+  .intro-product__name{font-size:12px}
+  .intro-product strong{font-size:13px}
+  .intro-products__note{font-size:9px;margin-top:7px}
   .intro-glass{display:none}
   .flip-hover-hint{display:none}
   .flip-back-inner{padding:9% 8%}
@@ -601,6 +688,87 @@ img{display:block;width:100%;height:100%;object-fit:contain}
 .scene--feature .scene-inner{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .scene--feature .scene-inner::-webkit-scrollbar{width:5px}
 .scene--feature .scene-inner::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px}
+
+/* ============ 02 产品概览 / THE ESSENTIALS ============ */
+.overview-grid{
+  flex:1 1 auto;min-height:0;display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(20px,3vw,56px);width:100%;max-width:1180px;margin:0 auto;
+  align-items:center;
+}
+.overview-hero{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:300px;height:100%;
+}
+.overview-hero__halo{
+  position:absolute;width:80%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.92),rgba(198,218,229,.5) 46%,rgba(198,218,229,0) 72%);
+  filter:blur(4px);pointer-events:none;
+}
+.overview-hero img{
+  position:relative;max-width:88%;max-height:78%;object-fit:contain;
+  filter:drop-shadow(0 30px 34px rgba(38,50,58,.26));
+  animation:heroFloat 7s ease-in-out infinite;
+}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.overview-hero__tag{
+  position:absolute;bottom:3%;left:50%;transform:translateX(-50%);
+  font-family:var(--font-cn);font-size:11px;letter-spacing:.14em;color:var(--ink-soft);
+  white-space:nowrap;
+}
+.overview-body{display:flex;flex-direction:column;gap:clamp(14px,2.2vh,28px);min-width:0}
+.overview-lead h3{
+  font-family:var(--font-cn);font-size:clamp(18px,2vw,25px);font-weight:500;
+  letter-spacing:.02em;color:var(--ink);margin:0 0 8px;line-height:1.4;
+}
+.overview-lead p{
+  font-family:var(--font-cn);font-size:clamp(12px,1.05vw,14px);line-height:1.85;
+  color:var(--ink-soft);margin:0;max-width:52ch;
+}
+.spec-grid{
+  list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+}
+.spec-grid li{
+  display:flex;flex-direction:column;gap:3px;
+  padding:clamp(10px,1.6vh,18px) 4px;border-bottom:1px solid var(--line);
+}
+.spec-grid li:nth-child(odd){padding-right:16px}
+.spec-grid li:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+.spec-k{font-family:var(--font-cn);font-size:11px;letter-spacing:.1em;color:var(--ink-soft)}
+.spec-v{
+  font-family:var(--font-en);font-size:clamp(24px,2.6vw,36px);font-weight:200;
+  letter-spacing:-.02em;color:var(--accent);line-height:1.1;
+}
+.spec-v em{font-style:normal;font-size:.5em;margin-left:2px;font-weight:400}
+.spec-grid li small{font-family:var(--font-cn);font-size:10px;color:var(--ink-soft);opacity:.8}
+/* 适配声明：明确售卖配饰，耳机需自备 */
+.fit-label{
+  font-family:var(--font-cn);font-size:10px;letter-spacing:.16em;color:var(--ink-soft);
+  display:flex;align-items:center;gap:8px;margin-top:2px;
+}
+.fit-label::before{content:"";width:16px;height:1px;background:var(--accent)}
+.fit-notice{
+  display:flex;align-items:flex-start;gap:11px;
+  padding:11px 14px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.8);
+  background:rgba(255,255,255,.44);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.fit-notice__mark{
+  flex:0 0 auto;width:18px;height:18px;border-radius:50%;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-en);font-size:11px;font-style:italic;font-weight:500;
+  color:var(--accent);border:1px solid var(--accent);
+}
+.fit-notice__copy strong{
+  display:block;font-family:var(--font-cn);font-size:12px;font-weight:500;
+  letter-spacing:.04em;color:var(--ink);margin-bottom:3px;
+}
+.fit-notice__copy p{
+  margin:0;font-family:var(--font-cn);font-size:10.5px;line-height:1.6;color:var(--ink-soft);
+}
+@media (prefers-reduced-motion:reduce){.overview-hero img{animation:none}}
 
 /* ============ 05 结构 / 爆炸图 ============ */
 .structure-layout{
@@ -1098,6 +1266,10 @@ img{display:block;width:100%;height:100%;object-fit:contain}
 .total-row b{font-weight:500;color:var(--ink)}
 .total-row--sum{align-items:center;border-top:1px solid var(--line);margin-top:6px;padding-top:10px;color:var(--ink);font-family:var(--font-en);font-size:12px;letter-spacing:.1em}
 .total-row--sum strong{font-size:22px;font-weight:600}
+.total-disclaimer{
+  margin:8px 0 0;font-family:var(--font-cn);font-size:10px;line-height:1.6;
+  color:var(--ink-soft);opacity:.85;text-align:center;
+}
 .save-btn{
   width:100%;margin-top:12px;padding:12px 16px;border-radius:14px;
   font-family:var(--font-cn);font-size:12px;letter-spacing:.12em;
@@ -1536,8 +1708,223 @@ img{display:block;width:100%;height:100%;object-fit:contain}
 }
 
 /* ============ 08 款式图鉴 / 附录 ============ */
-.atlas-inner{gap:1vh;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.atlas-inner{gap:clamp(8px,1.4vh,16px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 .atlas-inner::-webkit-scrollbar{display:none}
+
+/* 场景左上角返回按钮（耳机挂/耳机壳/耳机链 → 产品界面） */
+.scene-back{
+  position:absolute;z-index:20;top:88px;left:118px;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:999px;
+  font-family:var(--font-cn);font-size:12px;letter-spacing:.06em;color:var(--ink);
+}
+.scene-back span{font-family:var(--font-en);font-size:15px;line-height:1;transition:transform .3s var(--ease)}
+.scene-back:hover span{transform:translateX(-3px)}
+
+/* 四宫格 + 右侧信息栏：横向铺开，充分利用空间 */
+.atlas-body{
+  flex:1 1 auto;min-height:0;width:100%;max-width:1440px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,21vw,320px);
+  gap:clamp(16px,2vw,32px);align-items:stretch;
+}
+.atlas-aside{
+  display:flex;flex-direction:column;gap:clamp(12px,1.6vh,20px);
+  min-height:0;justify-content:center;
+}
+/* 侧栏内防丢卡改为竖排 */
+.atlas-aside .hook-antiloss{
+  display:flex;flex-direction:column;gap:16px;
+  padding:22px 22px 24px;border-radius:24px;text-align:left;
+}
+.atlas-aside .hook-antiloss__grid{grid-template-columns:1fr;gap:14px}
+.atlas-aside .hook-antiloss__grid > div{padding-left:14px;border-left:2px solid var(--line)}
+.atlas-aside .hook-antiloss__tag{align-self:flex-start;font-size:10px}
+/* 侧栏补充说明卡 */
+.atlas-aside__note{
+  display:flex;flex-direction:column;gap:12px;
+  padding:22px;border-radius:24px;text-align:left;
+  background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.5));
+}
+.atlas-aside__no{font-family:var(--font-en);font-size:10px;letter-spacing:.22em;color:var(--ink-soft);font-weight:600}
+.atlas-aside__note p{
+  font-family:var(--font-cn);font-size:clamp(15px,1.4vw,19px);font-weight:300;
+  line-height:1.7;letter-spacing:.04em;color:var(--ink);margin:0;
+}
+.atlas-aside__hint{font-family:var(--font-cn);font-size:11px;color:var(--ink-soft);letter-spacing:.04em}
+
+/* ---- 视图切换：并列画廊 / 环形聚焦 ---- */
+.atlas-viewswitch{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:4px;border-radius:999px;width:max-content;margin:0 auto;
+  background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+  flex:0 0 auto;
+}
+.atlas-viewtab{
+  font-family:var(--font-cn);font-size:11.5px;letter-spacing:.1em;
+  padding:9px 20px;border-radius:999px;color:var(--ink-soft);
+  background:transparent;box-shadow:none;
+}
+.atlas-viewtab.is-active{
+  color:var(--ink);background:rgba(255,255,255,.9);
+  box-shadow:0 6px 16px -8px rgba(38,50,58,.4),inset 0 0 0 1px rgba(255,255,255,.9);
+}
+.atlas-viewtab:not(.is-active):hover{color:var(--ink)}
+
+/* ---- 四款并列画廊（默认视图）---- */
+.atlas-grid{
+  flex:1 1 auto;min-height:0;width:100%;margin:0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(12px,1.5vw,22px);align-items:stretch;
+  padding:2px 4px 6px;
+}
+.atlas-grid[hidden]{display:none!important}
+.atlas-tile{
+  --tile-media-h:clamp(210px,28vh,320px);
+  position:relative;display:flex;flex-direction:column;cursor:pointer;
+  border-radius:24px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 20px 44px -26px rgba(38,50,58,.4);
+  /* 顶部主题色条：四款强对比 */
+  isolation:isolate;
+  opacity:calc(.12 + var(--reveal,0)*.88);
+  transform:translateY(calc((1 - var(--reveal,0))*42px)) scale(calc(.96 + var(--reveal,0)*.04));
+  transition:transform .5s var(--ease-spring),box-shadow .45s var(--ease),border-color .45s var(--ease);
+  will-change:transform,opacity,translate;
+  /* 原地轻微波浪上下滑动：用独立 translate 属性，与入场/悬停的 transform 叠加互不干扰；
+     --i 制造相位差，形成错落波浪。hover 时由下方规则暂停，保留悬停反馈。 */
+  animation:atlasWave 4.6s ease-in-out infinite;
+  animation-delay:calc(var(--i) * -1.15s);
+}
+@keyframes atlasWave{
+  0%,100%{translate:0 0}
+  25%{translate:0 -7px}
+  50%{translate:0 2px}
+  75%{translate:0 -4px}
+}
+.atlas-tile:hover,.atlas-tile:focus-visible{animation-play-state:paused}
+.atlas-tile::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;z-index:6;
+  background:linear-gradient(90deg,var(--card-deep,var(--card-accent)),var(--card-accent));
+  transform:scaleX(.35);transform-origin:left center;
+  transition:transform .5s var(--ease-spring);
+}
+.atlas-tile::after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% -10%,var(--card-soft),transparent 60%);
+  opacity:.55;transition:opacity .45s var(--ease);
+}
+.atlas-tile:hover,.atlas-tile:focus-visible{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),
+              0 0 0 1px var(--card-accent),
+              0 34px 64px -26px var(--card-deep,var(--card-accent));
+  border-color:#fff;outline:none;
+}
+.atlas-tile:hover::before,.atlas-tile:focus-visible::before{transform:scaleX(1)}
+.atlas-tile:hover::after,.atlas-tile:focus-visible::after{opacity:.9}
+.atlas-tile__media{
+  position:relative;height:var(--tile-media-h);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 38%,#fff 0%,var(--card-soft) 92%);
+  transition:background .45s var(--ease);
+}
+.atlas-tile__media::before{
+  content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--card-soft),transparent 68%);
+  opacity:.9;transform:scale(.8);transition:transform .6s var(--ease-spring),opacity .5s var(--ease);
+}
+.atlas-tile:hover .atlas-tile__media::before{transform:scale(1.12);opacity:1}
+.atlas-tile__media::after{
+  content:"";position:absolute;left:50%;bottom:14px;width:58%;height:13px;
+  transform:translateX(-50%);border-radius:50%;z-index:1;
+  background:radial-gradient(ellipse,var(--card-deep,rgba(38,50,58,.3)),transparent 70%);
+  filter:blur(7px);opacity:.45;transition:opacity .45s var(--ease),transform .45s var(--ease);
+}
+.atlas-tile:hover .atlas-tile__media::after{opacity:.7;transform:translateX(-50%) scale(1.08)}
+.atlas-tile__media img{
+  position:relative;z-index:2;height:88%;width:auto;max-width:88%;object-fit:contain;
+  filter:drop-shadow(0 18px 22px rgba(38,50,58,.3));
+  transform:rotateY(-6deg) rotateX(2deg) scale(1);
+  transition:transform .55s var(--ease-spring),filter .45s var(--ease);
+}
+.atlas-tile:hover .atlas-tile__media img,
+.atlas-tile:focus-visible .atlas-tile__media img{
+  transform:rotateY(0deg) rotateX(0deg) scale(1.12) translateY(-4px);
+  filter:drop-shadow(0 26px 30px var(--card-deep,rgba(38,50,58,.35)));
+}
+.atlas-tile__no{
+  position:absolute;top:13px;left:15px;z-index:3;
+  font-family:var(--font-en);font-size:10px;letter-spacing:.16em;color:var(--card-deep,var(--ink-soft));
+  font-weight:600;
+}
+.atlas-tile__body{
+  padding:16px 18px 17px;text-align:left;display:flex;flex-direction:column;flex:1 1 auto;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.72));
+}
+.atlas-tile__en{font-family:var(--font-en);font-size:10px;letter-spacing:.22em;color:var(--card-accent);font-weight:700}
+.atlas-tile__cn{
+  font-family:var(--font-cn);font-size:clamp(21px,2.1vw,28px);font-weight:300;letter-spacing:.14em;
+  margin:3px 0 7px;color:var(--ink);
+}
+.atlas-tile__line{font-family:var(--font-cn);font-size:11px;color:var(--card-deep,var(--ink-soft));letter-spacing:.06em;margin-bottom:9px;font-weight:500}
+.atlas-tile__desc{
+  font-family:var(--font-cn);font-size:11px;line-height:1.7;color:var(--ink-soft);
+  flex:1 1 auto;
+}
+.atlas-tile__foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:12px;padding-top:11px;border-top:1px solid var(--line);
+}
+.atlas-tile__foot span{
+  font-family:var(--font-cn);font-size:10px;letter-spacing:.06em;color:var(--card-deep,var(--ink-soft));
+  transition:transform .4s var(--ease);
+}
+.atlas-tile:hover .atlas-tile__foot span{transform:translateX(4px)}
+.atlas-tile__foot strong{font-family:var(--font-en);font-size:19px;font-weight:600;color:var(--card-deep,var(--ink))}
+
+/* ---- 点击放大过渡层：从卡片放大铺满进入详情 ---- */
+/* 背景层：卡片矩形 → 全屏，非等比铺满（纯色渐变，拉伸不可见） */
+.atlas-zoom{
+  position:fixed;left:0;top:0;z-index:78;pointer-events:none;overflow:hidden;
+  border-radius:24px;
+  background:radial-gradient(circle at 50% 40%,#fff 0%,var(--card-soft) 88%);
+  box-shadow:0 30px 80px -30px var(--card-deep,rgba(38,50,58,.5));
+  transform-origin:0 0;will-change:transform,opacity;
+  /* 只过渡 GPU 合成属性，全程不触发重排 */
+  transition:transform .44s var(--panel-ease),
+             border-radius .44s var(--panel-ease),
+             opacity .18s var(--ease);
+  contain:layout paint style;
+}
+.atlas-zoom.is-zoomed{border-radius:0}
+.atlas-zoom.is-fading{opacity:0}
+
+/* 产品图层：从卡片内图位置等比放大并居中，保持产品比例不变形 */
+.atlas-zoom-media{
+  position:fixed;left:0;top:0;z-index:79;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  transform-origin:0 0;will-change:transform,opacity;
+  transition:transform .44s var(--panel-ease),opacity .18s var(--ease);
+  contain:layout paint style;
+}
+.atlas-zoom-media.is-fading{opacity:0}
+.atlas-zoom-media__img{
+  width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 18px 24px rgba(38,50,58,.3));
+}
+.atlas-zoom__label{
+  position:absolute;z-index:3;bottom:8%;left:0;right:0;text-align:center;
+  font-family:var(--font-cn);font-weight:300;letter-spacing:.5em;
+  font-size:clamp(34px,6vw,86px);color:var(--card-deep,var(--ink));
+  opacity:0;transform:translateY(20px);white-space:nowrap;
+  transition:opacity .32s var(--ease) .05s,transform .38s var(--ease) .05s;
+}
+.atlas-zoom-media.is-zoomed .atlas-zoom__label{opacity:.15;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .atlas-zoom,.atlas-zoom-media{display:none}
+}
+
 .atlas-shell{
   flex:0 0 auto;width:100%;max-width:1180px;margin:0 auto;
   padding:14px 20px 14px;display:flex;flex-direction:column;align-items:center;
@@ -1599,6 +1986,14 @@ img{display:block;width:100%;height:100%;object-fit:contain}
   transform-style:preserve-3d;
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
   will-change:transform,opacity;
+}
+/* 频闪修复：SVG 位移折射滤镜(feTurbulence/feDisplacementMap)在 3D 环形动画与
+   滚动合成下会与 GPU 图层反复重算，导致耳挂页面闪烁。此处仅对本页玻璃面板
+   改用纯毛玻璃降级，保留冰川质感，避免 SVG 滤镜参与合成。 */
+.scene--atlas .hook-antiloss,
+.scene--atlas .atlas-shell{
+  -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+  backdrop-filter:blur(24px) saturate(160%)!important;
 }
 /* 深度淡出：由 JS 写入 --cc-depth，背面卡片融入背景 */
 .atlas-card::after{
@@ -1794,6 +2189,7 @@ img{display:block;width:100%;height:100%;object-fit:contain}
 /* ============ 功能页响应式 ============ */
 @media (max-width:1100px){
   .structure-layout{grid-template-columns:1fr 300px;gap:16px}
+  .overview-grid{gap:20px}
   .config-layout{grid-template-columns:1fr 1fr;gap:12px}
   .config-preview{grid-column:1/-1;min-height:260px}
   .wardrobe{grid-column:1/-1}
@@ -1803,6 +2199,15 @@ img{display:block;width:100%;height:100%;object-fit:contain}
   .feature-inner{gap:14px;padding-top:8px;justify-content:flex-start;align-items:stretch}
   /* 关键：移动端不压缩布局高度，交给 .scene-inner 滚动，避免区块重叠 */
   .config-layout,.structure-layout,.fn-deck{flex:0 0 auto;min-height:auto;align-items:stretch}
+  /* 产品概览：单列，图在上参数在下 */
+  .overview-grid{grid-template-columns:1fr;gap:14px;flex:0 0 auto;min-height:auto}
+  .overview-hero{min-height:200px;order:0}
+  .overview-hero img{max-height:200px}
+  .overview-body{order:1;gap:12px}
+  .overview-lead h3{font-size:17px}
+  .overview-lead p{font-size:11.5px;line-height:1.7}
+  .spec-grid li{padding:9px 4px}
+  .spec-v{font-size:24px}
   .feature-head .theme-index{margin-bottom:6px}
   .feature-en{font-size:clamp(30px,9vw,46px)}
   .feature-cn{font-size:13px}
@@ -1862,9 +2267,28 @@ img{display:block;width:100%;height:100%;object-fit:contain}
   .fn-pop-demo{margin:12px 14px 16px}
   .fn-pop-tab{font-size:10px;padding:5px 9px}
   .fn-pop-stage{min-height:238px;padding:14px}
-  /* 款式图鉴 */
+  /* 款式图鉴：四宫格（移动端 2 列）+ 侧栏移到底部 */
   .atlas-inner{gap:12px}
-  .atlas-shell{padding:14px 12px 16px;border-radius:22px}
+  .scene-back{top:62px;left:26px;padding:7px 12px;font-size:11px}
+  .scene--atlas .atlas-inner .feature-head .theme-index{margin-top:34px}
+  .atlas-body{grid-template-columns:1fr;gap:12px;overflow-y:auto;scrollbar-width:none}
+  .atlas-body::-webkit-scrollbar{display:none}
+  .atlas-aside{gap:10px}
+  .atlas-aside .hook-antiloss{padding:14px 16px;gap:10px}
+  .atlas-aside .hook-antiloss__grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .atlas-aside .hook-antiloss__grid > div{padding-left:8px}
+  .atlas-aside__note{padding:14px 16px}
+  .atlas-aside__note p{font-size:14px}
+  .atlas-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;overflow:visible;
+  }
+  .atlas-grid::-webkit-scrollbar{display:none}
+  .atlas-tile{--tile-media-h:clamp(140px,20vh,200px);border-radius:18px}
+  .atlas-tile__body{padding:12px 13px 13px}
+  .atlas-tile__cn{font-size:20px}
+  .atlas-tile__line,.atlas-tile__desc{font-size:10px}
+  .atlas-tile__foot strong{font-size:16px}
   .atlas-toggle{font-size:13px;padding:13px 22px}
   .atlas-viewport{height:clamp(300px,38vh,380px)}
   .atlas-card{--atlas-card-w:min(72vw,240px);margin-top:-160px}
@@ -1896,6 +2320,7 @@ img{display:block;width:100%;height:100%;object-fit:contain}
 
 @media (prefers-reduced-motion:reduce){
   .atlas-deck,.atlas-card,.atlas-card__media img,.atlas-toggle__icon,.atlas-dot{transition:none!important}
+  .atlas-tile{transition:none!important;opacity:1!important;transform:none!important;animation:none!important;translate:none!important}
   /* 环形 transform 由 JS 驱动，降级时保留定位，仅关闭自动旋转/过渡 */
   .atlas-card,.atlas-card.is-active{opacity:1}
   .atlas-detail,.atlas-detail__panel.is-active,.atlas-detail__hook{transition:none!important;animation:none!important;transform:none!important}
@@ -2154,4 +2579,254 @@ img{display:block;width:100%;height:100%;object-fit:contain}
   .drift-col{animation:none!important}
   .drift-wall__track{transition:none}
   .drift-tile,.drift-tile img{transition:none}
+}
+
+/* ============================================================
+   V2 产品线架构新增样式
+   02 产品线 / 03 耳挂防丢 / 05 耳机链 / 06 耳机本体 / 08 结账
+   ============================================================ */
+
+/* ---------- 02 产品线 / THE LINEUP ---------- */
+.lineup-inner{gap:clamp(14px,2.4vh,30px)}
+.lineup-grid{
+  flex:0 1 auto;min-height:0;width:100%;max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,1.8vw,26px);align-items:stretch;
+}
+.lineup-card{
+  padding:clamp(18px,2vw,30px) clamp(16px,1.8vw,26px) clamp(16px,1.8vw,24px);
+  display:flex;flex-direction:column;gap:10px;cursor:pointer;
+  text-align:left;color:inherit;
+  transition:transform 460ms var(--ease-spring),opacity var(--panel-open-dur) var(--panel-ease);
+}
+.lineup-card:hover{transform:translateY(-8px)}
+.lineup-card__no{font-family:var(--font-en);font-size:10px;letter-spacing:.18em;color:var(--accent)}
+.lineup-card__media{
+  position:relative;flex:1 1 auto;min-height:clamp(120px,20vh,220px);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:16px;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 34%,rgba(255,255,255,.94),rgba(206,224,233,.6) 60%,rgba(206,224,233,.05));
+}
+.lineup-card__media::after{
+  content:"";position:absolute;left:50%;bottom:10%;transform:translateX(-50%);
+  width:52%;height:12%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(38,50,58,.2),transparent 70%);filter:blur(6px);
+}
+.lineup-card__media img{
+  position:relative;z-index:1;max-width:82%;max-height:88%;object-fit:contain;
+  filter:drop-shadow(0 16px 20px rgba(38,50,58,.22));
+  transition:transform 560ms var(--ease-smooth-out);
+}
+.lineup-card:hover .lineup-card__media img{transform:scale(1.07) translateY(-4px)}
+.lineup-card__title{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+.lineup-card__title h3{font-family:var(--font-cn);font-size:clamp(17px,1.6vw,22px);font-weight:500;letter-spacing:.06em;margin:0}
+.lineup-card__title span{font-family:var(--font-en);font-size:9px;letter-spacing:.2em;color:var(--ink-soft)}
+.lineup-card > p{font-family:var(--font-cn);font-size:11.5px;line-height:1.75;color:var(--ink-soft);margin:0}
+.lineup-card__foot{
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.lineup-card__foot strong{font-family:var(--font-en);font-size:clamp(18px,1.7vw,24px);font-weight:600;color:var(--accent)}
+.lineup-card__foot span{font-family:var(--font-cn);font-size:11px;letter-spacing:.08em;color:var(--ink-soft);transition:transform 340ms var(--ease)}
+.lineup-card:hover .lineup-card__foot span{transform:translateX(4px);color:var(--ink)}
+.lineup-note{font-family:var(--font-cn);font-size:10.5px;letter-spacing:.08em;color:var(--ink-soft);text-align:center;margin:2px 0 0}
+
+/* ---------- 03 耳挂 · 佩戴即防丢 ---------- */
+.hook-antiloss{
+  flex:0 0 auto;width:100%;max-width:1080px;margin:0 auto;
+  padding:14px 20px;border-radius:18px;
+}
+.hook-antiloss__tag{
+  font-family:var(--font-cn);font-size:11px;letter-spacing:.14em;color:var(--accent);
+  margin-bottom:10px;
+}
+.hook-antiloss__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hook-antiloss__grid > div{display:flex;flex-direction:column;gap:4px;padding-left:14px;border-left:1px solid var(--line)}
+.hook-antiloss__grid b{font-family:var(--font-cn);font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--ink)}
+.hook-antiloss__grid span{font-family:var(--font-cn);font-size:10.5px;line-height:1.7;color:var(--ink-soft)}
+
+/* ---------- 05 耳机链 / LANYARD CHAIN ---------- */
+.chain-layout{
+  flex:1 1 auto;min-height:0;width:100%;max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,72px);align-items:center;
+}
+.chain-visual{
+  position:relative;min-height:0;height:100%;max-height:62vh;
+  border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.chain-visual__halo{
+  position:absolute;width:82%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.95),rgba(198,218,229,.5) 48%,rgba(198,218,229,0) 72%);
+  filter:blur(3px);pointer-events:none;
+}
+.chain-visual img{
+  position:relative;z-index:1;max-width:86%;max-height:90%;object-fit:contain;
+  filter:drop-shadow(0 26px 30px rgba(38,50,58,.28));
+  animation:heroFloat 7s ease-in-out infinite;
+}
+.chain-info{display:flex;flex-direction:column;gap:clamp(14px,2.4vh,28px);min-width:0}
+.chain-info__lead h3{
+  font-family:var(--font-cn);font-size:clamp(20px,2.2vw,30px);font-weight:500;
+  letter-spacing:.04em;line-height:1.4;margin:0 0 10px;color:var(--ink);
+}
+.chain-info__lead p{font-family:var(--font-cn);font-size:clamp(12px,1.1vw,14px);line-height:1.9;color:var(--ink-soft);margin:0;max-width:46ch}
+.chain-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.chain-points li{
+  display:flex;gap:16px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);
+}
+.chain-points li > span{
+  font-family:var(--font-en);font-size:12px;letter-spacing:.06em;color:var(--accent);
+  flex:0 0 auto;padding-top:2px;
+}
+.chain-points li b{display:block;font-family:var(--font-cn);font-size:13px;font-weight:500;letter-spacing:.06em;margin-bottom:4px}
+.chain-points li p{font-family:var(--font-cn);font-size:11px;line-height:1.7;color:var(--ink-soft);margin:0}
+.chain-price{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 18px;border-radius:16px;
+  background:rgba(255,255,255,.44);border:1px solid rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.chain-price span{font-family:var(--font-cn);font-size:13px;letter-spacing:.08em;color:var(--ink)}
+.chain-price strong{font-family:var(--font-en);font-size:clamp(22px,2.2vw,30px);font-weight:600;color:var(--accent)}
+
+/* ---------- 06 耳机本体 / EARBUDS ---------- */
+.earbuds-inner{gap:clamp(12px,2vh,22px)}
+.earbuds-body{
+  flex:1 1 auto;min-height:0;width:100%;max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:clamp(20px,2.6vw,44px);align-items:stretch;
+}
+.earbuds-spec{display:flex;flex-direction:column;gap:14px;min-width:0}
+.earbuds-spec .spec-grid{grid-template-columns:1fr 1fr;flex:0 0 auto}
+.earbuds-buy{
+  padding:13px 20px;border-radius:14px;font-family:var(--font-cn);
+  font-size:12.5px;letter-spacing:.1em;align-self:flex-start;
+}
+.earbuds-buy span{font-family:var(--font-en)}
+.spec-note{font-family:var(--font-cn);font-size:10px;line-height:1.6;color:var(--ink-soft);opacity:.85;margin:0}
+.earbuds-fn{max-width:none;min-height:0}
+
+/* ---------- 08 结账按钮与结算条 ---------- */
+.checkout-btn{
+  width:100%;margin-top:10px;padding:13px 18px;border-radius:14px;
+  font-family:var(--font-cn);font-size:13px;font-weight:500;letter-spacing:.14em;
+  color:var(--stage-on-accent);background:rgba(70,96,110,.92);
+  border-color:rgba(255,255,255,.4);
+}
+.checkout-btn:hover{background:rgba(60,84,97,.96)}
+.checkout-btn span:last-child{font-family:var(--font-en)}
+.checkout-strip{
+  flex:0 0 auto;width:100%;max-width:1240px;margin:clamp(8px,1.6vh,18px) auto 0;
+  padding:12px 22px;border-radius:18px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 16px 36px -22px rgba(38,50,58,.4);
+}
+/* 配置面板内容可能高于布局可用高度：允许内部滚动，避免与结算条重叠 */
+.scene--configure .config-panel{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.scene--configure .config-panel::-webkit-scrollbar{width:5px}
+.scene--configure .config-panel::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px}
+.scene--configure .config-total{margin-top:8px}
+.checkout-strip__price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.checkout-strip__price span{font-family:var(--font-cn);font-size:12px;letter-spacing:.08em;color:var(--ink)}
+.checkout-strip__price strong{font-family:var(--font-en);font-size:clamp(22px,2.2vw,30px);font-weight:600;color:var(--accent)}
+.checkout-strip__price small{font-family:var(--font-cn);font-size:10px;color:var(--ink-soft);opacity:.85}
+.checkout-strip__cta{padding:12px 26px;border-radius:14px;font-family:var(--font-cn);font-size:13px;letter-spacing:.12em;white-space:nowrap}
+.footer--inline{position:static;flex:0 0 auto;padding:4px 0 0;margin-top:2px}
+
+/* ---------- 站内模拟结账弹层 ---------- */
+.checkout-modal{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity 340ms var(--ease),visibility 340ms var(--ease);
+}
+.checkout-modal.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.checkout-modal__backdrop{
+  position:absolute;inset:0;background:rgba(30,42,50,.42);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.checkout-modal__card{
+  position:relative;z-index:1;width:min(440px,100%);max-height:90vh;overflow-y:auto;
+  padding:clamp(26px,4vw,38px);border-radius:26px;
+  transform:translateY(18px) scale(.96);
+  transition:transform 460ms var(--ease-spring);
+}
+.checkout-modal.is-open .checkout-modal__card{transform:none}
+.checkout-modal__close{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+  font-family:var(--font-en);font-size:18px;line-height:1;
+}
+.checkout-modal__head{text-align:center;margin-bottom:22px}
+.checkout-modal__eyebrow{font-family:var(--font-en);font-size:9px;letter-spacing:.2em;color:var(--accent)}
+.checkout-modal__head h3,.checkout-modal__done h3{
+  font-family:var(--font-cn);font-size:clamp(20px,2.4vw,26px);font-weight:500;letter-spacing:.06em;margin:8px 0 6px;
+}
+.checkout-modal__head p,.checkout-modal__done p{
+  font-family:var(--font-cn);font-size:11.5px;line-height:1.75;color:var(--ink-soft);margin:0;
+}
+.checkout-modal__list{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--line)}
+.checkout-modal__list li{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:11px 2px;border-bottom:1px solid var(--line);
+  font-family:var(--font-cn);font-size:12px;color:var(--ink);
+}
+.checkout-modal__list li strong{font-family:var(--font-en);font-size:13px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.checkout-modal__sum{display:flex;align-items:baseline;justify-content:space-between;padding:6px 2px 2px}
+.checkout-modal__sum span{font-family:var(--font-cn);font-size:12px;letter-spacing:.1em;color:var(--ink)}
+.checkout-modal__sum strong{font-family:var(--font-en);font-size:clamp(28px,3.4vw,36px);font-weight:600;color:var(--accent)}
+.checkout-modal__note{font-family:var(--font-cn);font-size:10px;line-height:1.6;color:var(--ink-soft);opacity:.8;text-align:center;margin:12px 0 18px}
+.checkout-modal__pay,.checkout-modal__vmall{
+  width:100%;padding:14px;border-radius:14px;
+  font-family:var(--font-cn);font-size:13px;font-weight:500;letter-spacing:.12em;
+  color:var(--stage-on-accent);background:rgba(70,96,110,.92);border-color:rgba(255,255,255,.4);
+}
+.checkout-modal__done{text-align:center;padding:12px 0}
+.checkout-modal__tick{
+  width:64px;height:64px;border-radius:50%;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-en);font-size:30px;color:var(--stage-on-accent);
+  background:var(--accent);box-shadow:0 12px 26px -10px rgba(38,50,58,.5);
+}
+.checkout-modal__vmall{display:flex;margin-top:20px}
+.checkout-modal__again{
+  display:block;margin:14px auto 0;padding:6px 12px;cursor:pointer;
+  font-family:var(--font-cn);font-size:11px;letter-spacing:.1em;color:var(--ink-soft);
+  background:none;border:none;text-decoration:underline;
+}
+body.is-checkout-open{overflow:hidden}
+
+@media (max-width:1024px){
+  .lineup-grid{gap:12px}
+  .chain-layout{gap:22px}
+  .earbuds-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .lineup-grid{grid-template-columns:1fr;gap:10px;overflow-y:auto;flex:1 1 auto}
+  .lineup-card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px}
+  .lineup-card__no{width:100%}
+  .lineup-card__media{flex:0 0 34%;min-height:96px;height:96px}
+  .lineup-card__title{flex:1 1 auto;margin:0}
+  .lineup-card > p{flex:1 1 100%}
+  .lineup-card__foot{flex:1 1 100%;padding-top:8px}
+  .lineup-note{font-size:9.5px}
+  .hook-antiloss{padding:12px 14px}
+  .hook-antiloss__grid{grid-template-columns:1fr;gap:10px}
+  .hook-antiloss__grid > div{padding-left:10px}
+  .chain-layout{grid-template-columns:1fr;gap:8px;overflow-y:auto;flex:1 1 auto}
+  .chain-visual{max-height:34vh;min-height:180px}
+  .chain-info__lead h3{font-size:19px}
+  .chain-points li{padding:9px 0}
+  .earbuds-body{grid-template-columns:1fr;gap:10px;overflow-y:auto;flex:1 1 auto}
+  .earbuds-spec .spec-grid{gap:0}
+  .checkout-strip{flex-direction:column;align-items:stretch;gap:10px;padding:12px 16px}
+  .checkout-strip__price{justify-content:center;text-align:center}
+  .checkout-strip__cta{width:100%}
+  .footer--inline{flex-direction:column;gap:4px;text-align:center;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lineup-card,.lineup-card__media img,.chain-visual img{animation:none!important;transition:none}
+  .checkout-modal,.checkout-modal__card{transition:none}
 }

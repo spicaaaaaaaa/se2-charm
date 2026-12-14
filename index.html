@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FreeBuds SE2 · Charm Collection | 耳畔的雕塑</title>
 <meta name="description" content="FreeBuds SE2 Charm 系列 —— 共生、感知、秩序、开拓，四款可佩戴的艺术配饰。">
+<meta name="theme-color" content="#8fb9c9">
+<meta name="color-scheme" content="light">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<!-- 桌面 App 安装能力 -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="SE2 Charm">
+<!-- iOS Safari 添加到主屏幕后全屏、状态栏样式、图标与标题 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SE2 Charm">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,13 +31,19 @@
   </a>
   <nav class="topnav" aria-label="主导航">
     <a href="#scene-1" data-nav="1" class="navchip lg-glass"><span class="navchip__cn">影片</span><span class="navchip__en">FILM</span></a>
-    <a href="#scene-2" data-nav="2" class="navchip lg-glass"><span class="navchip__cn">款式</span><span class="navchip__en">FORM</span></a>
-    <a href="#scene-3" data-nav="3" class="navchip lg-glass"><span class="navchip__cn">结构</span><span class="navchip__en">STRUCTURE</span></a>
-    <a href="#scene-4" data-nav="4" class="navchip lg-glass"><span class="navchip__cn">搭配</span><span class="navchip__en">STYLE</span></a>
-    <a href="#scene-5" data-nav="5" class="navchip lg-glass"><span class="navchip__cn">功能</span><span class="navchip__en">SMART</span></a>
+    <a href="#scene-2" data-nav="2" class="navchip lg-glass"><span class="navchip__cn">耳机</span><span class="navchip__en">EARBUDS</span></a>
+    <div class="nav-group" id="navGroup">
+      <a href="#scene-3" data-nav="3" class="navchip lg-glass navchip--product" id="navGroupTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="navDropdown"><span class="navchip__cn">产品 <i class="navchip__caret" aria-hidden="true">⌄</i></span><span class="navchip__en">PRODUCTS</span></a>
+      <div class="nav-drop lg-glass" id="navDropdown" role="menu" aria-label="产品子栏目">
+        <a href="#scene-5" data-nav="5" role="menuitem"><span>耳机壳</span><em>CASE</em></a>
+        <a href="#scene-6" data-nav="6" role="menuitem"><span>耳机链</span><em>CHAIN</em></a>
+        <a href="#scene-4" data-nav="4" role="menuitem"><span>耳机挂</span><em>CHARM</em></a>
+      </div>
+    </div>
     <a href="#scene-7" data-nav="7" class="navchip lg-glass"><span class="navchip__cn">影像</span><span class="navchip__en">GALLERY</span></a>
+    <a href="#scene-8" data-nav="8" class="navchip lg-glass"><span class="navchip__cn">搭配</span><span class="navchip__en">STYLE</span></a>
   </nav>
-  <a href="#scene-4" class="topbar-cta lg-btn">开始搭配 <span>↗</span></a>
+  <a href="#scene-8" class="topbar-cta lg-btn">开始搭配 <span>↗</span></a>
 </header>
 
 <!-- 左侧固定系列名导航 -->
@@ -32,17 +52,18 @@
   <div class="rail-progress">
     <div class="rail-line"><span class="rail-fill" id="railFill"></span></div>
     <ul class="rail-dots">
-      <li><a href="#scene-0" data-dot="0" class="active"><i></i><span>序章</span></a></li>
+      <li><a href="#scene-0" data-dot="0" class="active"><i></i><span>封面</span></a></li>
       <li><a href="#scene-1" data-dot="1"><i></i><span>影片</span></a></li>
-      <li><a href="#scene-2" data-dot="2"><i></i><span>款式</span></a></li>
-      <li><a href="#scene-3" data-dot="3"><i></i><span>结构</span></a></li>
-      <li><a href="#scene-4" data-dot="4"><i></i><span>搭配</span></a></li>
-      <li><a href="#scene-5" data-dot="5"><i></i><span>功能</span></a></li>
-      <li><a href="#scene-6" data-dot="6"><i></i><span>尾声</span></a></li>
+      <li><a href="#scene-2" data-dot="2"><i></i><span>耳机</span></a></li>
+      <li><a href="#scene-3" data-dot="3"><i></i><span>产品</span></a></li>
+      <li><a href="#scene-4" data-dot="4"><i></i><span>耳挂</span></a></li>
+      <li><a href="#scene-5" data-dot="5"><i></i><span>耳机壳</span></a></li>
+      <li><a href="#scene-6" data-dot="6"><i></i><span>耳机链</span></a></li>
       <li><a href="#scene-7" data-dot="7"><i></i><span>影像</span></a></li>
+      <li><a href="#scene-8" data-dot="8"><i></i><span>搭配</span></a></li>
     </ul>
   </div>
-  <div class="rail-count"><span id="railNum">00</span> / 07</div>
+  <div class="rail-count"><span id="railNum">00</span> / 08</div>
 </aside>
 
 <!-- 滚动叙事舞台 -->
@@ -68,6 +89,18 @@
           </h1>
           <p class="intro-cn">耳畔的艺术，<br>冰冷而鲜活。</p>
           <p class="intro-desc">四款可佩戴的雕塑，将<b>共生</b>、<b>感知</b>、<b>秩序</b>与<b>开拓</b>，<br class="br-desktop">凝成耳畔的一道光。</p>
+          <div class="intro-products lg-glass" role="group" aria-label="本店售卖产品">
+            <div class="intro-products__head">
+              <span class="intro-products__label">本店售卖 · WHAT WE SELL</span>
+              <span class="intro-products__fit">适配 HUAWEI FreeBuds SE 2</span>
+            </div>
+            <div class="intro-products__list">
+              <a href="#scene-5" class="intro-product"><span class="intro-product__no">01</span><span class="intro-product__name">耳机保护壳</span><span class="intro-product__arrow" aria-hidden="true">↗</span></a>
+              <a href="#scene-4" class="intro-product"><span class="intro-product__no">02</span><span class="intro-product__name">耳挂配饰</span><span class="intro-product__arrow" aria-hidden="true">↗</span></a>
+              <a href="#scene-6" class="intro-product"><span class="intro-product__no">03</span><span class="intro-product__name">流苏耳机链</span><span class="intro-product__arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <p class="intro-products__note">点击了解每款配饰 · 适配 HUAWEI FreeBuds SE 2 · 不含耳机本体</p>
+          </div>
         </div>
         <div class="intro-visual">
           <div class="intro-image-wrap">
@@ -106,10 +139,10 @@
       </a>
     </section>
 
-    <!-- 01 产品影片 / FILM（全屏视频，进入视野自动播放） -->
+    <!-- 01 产品影片 / FILM -->
     <section class="scene scene--film" data-index="1" id="scene-1" style="--accent:#8fb9c9;--accent-soft:#dbe9ee">
       <div class="film-stage">
-        <video class="film-video" id="filmVideo" src="assets/product_intro.mp4" playsinline preload="metadata" disablepictureinpicture aria-label="FreeBuds SE2 Charm 产品介绍影片"></video>
+        <video class="film-video" id="filmVideo" src="assets/product_intro.mp4" poster="assets/film_poster.png" muted playsinline preload="metadata" disablepictureinpicture aria-label="FreeBuds SE2 Charm 产品介绍影片"></video>
         <div class="film-veil" aria-hidden="true"></div>
         <div class="film-caption" id="filmCaption">
           <button class="film-caption__toggle lg-btn" id="filmCaptionToggle" type="button" aria-label="收起标题" aria-expanded="true" aria-controls="filmCaptionBody"><span>‹</span></button>
@@ -125,98 +158,285 @@
       </div>
     </section>
 
-    <!-- 02 款式图鉴 / 附录 -->
-    <section class="scene scene--feature scene--atlas" data-index="2" id="scene-2" style="--accent:#8fb9c9;--accent-soft:#dbe9ee">
-      <div class="scene-inner feature-inner atlas-inner">
+    <!-- 02 耳机本体 / EARBUDS -->
+    <section class="scene scene--feature scene--earbuds" data-index="2" id="scene-2" style="--accent:#7f8a95;--accent-soft:#d9dde0">
+      <div class="scene-inner feature-inner earbuds-inner">
         <div class="feature-head">
-          <div class="theme-index"><span>01</span><i></i><span>THE CHARM COLLECTION / FOUR FORMS</span></div>
-          <h2 class="feature-en">FOUR FORMS <span>ONE PAGE</span></h2>
-          <p class="feature-cn">款式图鉴，四款一次看全。</p>
-          <p class="feature-desc">展开图鉴，点击任一款式卡片，进入它的专属界面。</p>
+          <div class="theme-index"><span>01</span><i></i><span>THE EARBUDS / HUAWEI FREEBUDS SE 2</span></div>
+          <h2 class="feature-en">THE ART OF <span>LISTENING</span></h2>
+          <p class="feature-cn">配饰之外，是一副真正好用的耳机。</p>
+          <p class="feature-desc">Charm 为 HUAWEI FreeBuds SE 2 而生。以下为耳机本体参数与智能体验；如需购买耳机本体，可前往华为商城。</p>
         </div>
-
-        <div class="atlas-shell lg-glass" id="atlasShell">
-          <button class="atlas-toggle lg-btn" id="atlasToggle" aria-expanded="false" aria-controls="atlasDeck">
-            <span class="atlas-toggle__icon">＋</span>
-            <span class="atlas-toggle__label">展开款式图鉴</span>
-            <span class="atlas-toggle__hint">01 — 04</span>
-          </button>
-
-          <div class="atlas-deck" id="atlasDeck" aria-hidden="true">
-           <div class="atlas-deck__inner">
-            <div class="atlas-viewport" id="atlasViewport">
-              <div class="atlas-track" id="atlasTrack">
-
-                <article class="atlas-card" data-key="symbiosis" data-cn="共生" data-en="SYMBIOSIS" style="--card-accent:#8fb9c9;--card-soft:#dbe9ee">
-                  <div class="atlas-card__media">
-                    <span class="atlas-card__no">01 / 04</span>
-                    <img src="assets/hook_symbiosis_front.web.png" alt="共生款冰蓝藤蔓耳机挂">
-                  </div>
-                  <div class="atlas-card__body">
-                    <span class="atlas-card__en">SYMBIOSIS</span>
-                    <h3 class="atlas-card__cn">共生</h3>
-                    <p class="atlas-card__line">冰蓝藤蔓 · 陶瓷白</p>
-                    <p class="atlas-card__desc">冰晶沿耳廓生长，让科技与自然在同一处呼吸。</p>
-                    <div class="atlas-card__foot"><span>点击进入 ↗</span><strong>¥29.9</strong></div>
-                  </div>
-                </article>
-
-                <article class="atlas-card" data-key="perception" data-cn="感知" data-en="PERCEPTION" style="--card-accent:#b48fa6;--card-soft:#eedfe8">
-                  <div class="atlas-card__media">
-                    <span class="atlas-card__no">02 / 04</span>
-                    <img src="assets/hook_pink_front.web.png" alt="感知款镭射星芒耳机挂">
-                  </div>
-                  <div class="atlas-card__body">
-                    <span class="atlas-card__en">PERCEPTION</span>
-                    <h3 class="atlas-card__cn">感知</h3>
-                    <p class="atlas-card__line">镭射星芒 · 香芋紫</p>
-                    <p class="atlas-card__desc">星芒在金属表面流动，触碰看不见的流动。</p>
-                    <div class="atlas-card__foot"><span>点击进入 ↗</span><strong>¥29.9</strong></div>
-                  </div>
-                </article>
-
-                <article class="atlas-card" data-key="order" data-cn="秩序" data-en="ORDER" style="--card-accent:#7f8a95;--card-soft:#d9dde0">
-                  <div class="atlas-card__media">
-                    <span class="atlas-card__no">03 / 04</span>
-                    <img src="assets/hook_order_silver_front.web.png" alt="秩序款银色藤蔓耳机挂">
-                  </div>
-                  <div class="atlas-card__body">
-                    <span class="atlas-card__en">ORDER</span>
-                    <h3 class="atlas-card__cn">秩序</h3>
-                    <p class="atlas-card__line">银色藤蔓 · 海岛蓝</p>
-                    <p class="atlas-card__desc">精确的弧度缠绕，锋芒之中自有法则。</p>
-                    <div class="atlas-card__foot"><span>点击进入 ↗</span><strong>¥29.9</strong></div>
-                  </div>
-                </article>
-
-                <article class="atlas-card" data-key="explore" data-cn="开拓" data-en="EXPLORE" style="--card-accent:#5f6a72;--card-soft:#cfd4d7">
-                  <div class="atlas-card__media">
-                    <span class="atlas-card__no">04 / 04</span>
-                    <img src="assets/hook_explore_black_front.web.png" alt="开拓款黑色尖刺耳机挂">
-                  </div>
-                  <div class="atlas-card__body">
-                    <span class="atlas-card__en">EXPLORE</span>
-                    <h3 class="atlas-card__cn">开拓</h3>
-                    <p class="atlas-card__line">黑色尖刺 · 曜石黑</p>
-                    <p class="atlas-card__desc">尖刺刺破寂静，向未知的星芒进发。</p>
-                    <div class="atlas-card__foot"><span>点击进入 ↗</span><strong>¥29.9</strong></div>
-                  </div>
-                </article>
-
+        <div class="earbuds-body">
+          <div class="earbuds-spec">
+            <ul class="spec-grid">
+              <li><span class="spec-k">单耳重量</span><strong class="spec-v">3.8 <em>g</em></strong></li>
+              <li><span class="spec-k">音乐续航</span><strong class="spec-v">9 <em>h</em></strong><small>含盒 40 小时</small></li>
+              <li><span class="spec-k">蓝牙版本</span><strong class="spec-v">5.3</strong><small>低时延 · 弹窗直连</small></li>
+              <li><span class="spec-k">发声单元</span><strong class="spec-v">10 <em>mm</em></strong><small>动圈 · 多 EQ</small></li>
+              <li><span class="spec-k">防护等级</span><strong class="spec-v">IP54</strong><small>日常防溅抗水</small></li>
+              <li><span class="spec-k">充电方式</span><strong class="spec-v">USB-C</strong><small>约 60 分钟充满</small></li>
+            </ul>
+            <a class="earbuds-buy lg-btn" href="https://item.vmall.com/product/comdetail/index.html?prdId=10086459091537" target="_blank" rel="noopener noreferrer">前往华为商城购买耳机 <span>↗</span></a>
+            <p class="spec-note">* 参数来自华为官网，耳机本体由华为商城销售，本店仅售配饰。</p>
+          </div>
+          <div class="fn-deck earbuds-fn" id="fnDeck">
+        <article class="fn-card lg-glass" data-fn="popup" tabindex="0" role="button" aria-expanded="false" aria-label="创意弹窗，点击展开详情">
+            <div class="fn-cover">
+              <div class="fn-cover__no">01</div>
+              <div class="fn-art fn-art--popup" aria-hidden="true">
+                <div class="fn-orbit"><i></i><i></i><i></i></div>
+                <div class="fn-hub"><img src="assets/case_purple_closed.web.png" alt=""></div>
+                <div class="fn-bub fn-bub--a">设备切换 · 平板</div>
+                <div class="fn-bub fn-bub--b">电量 80%</div>
+                <div class="fn-bub fn-bub--c">检测到跌落</div>
+                <div class="fn-bub fn-bub--d">连接成功</div>
+                <div class="fn-bub fn-bub--e">该休息了</div>
+              </div>
+              <div class="fn-card__bar">
+                <div class="fn-card__title"><h3>创意弹窗</h3><span>CREATIVE POPUPS</span></div>
+                <span class="fn-card__more" aria-hidden="true"></span>
               </div>
             </div>
+            <div class="fn-brief">
+              <p class="fn-brief__lede">每一次连接，<br>都有回应。</p>
+              <ul class="fn-brief__list">
+                <li><b>设备无缝流转。</b>跨手机、平板与电脑切换，状态一目了然。</li>
+                <li><b>电量与跌落提醒。</b>电量看得见，疑似掉落即时提示。</li>
+                <li><b>连接与关怀。</b>连接成功即确认，久戴提醒你稍作休息。</li>
+              </ul>
+              <span class="fn-brief__hint">轻点卡片，展开全部细节 <i>↗</i></span>
+            </div>
+            <div class="fn-detail" aria-hidden="true">
+              <div class="fn-detail__inner">
+                <div class="fn-pop-demo">
+                  <div class="fn-pop-demo__top">
+                    <span class="fn-pop-demo__label">弹窗演示</span>
+                    <span class="fn-pop-demo__en">CREATIVE POPUPS · LIVE</span>
+                  </div>
+                  <div class="fn-pop-tabs" role="tablist" aria-label="选择弹窗">
+                    <button type="button" class="fn-pop-tab is-active" data-pop="pair" role="tab" aria-selected="true">连接成功</button>
+                    <button type="button" class="fn-pop-tab" data-pop="switch" role="tab" aria-selected="false">设备切换</button>
+                    <button type="button" class="fn-pop-tab" data-pop="low" role="tab" aria-selected="false">低电量</button>
+                    <button type="button" class="fn-pop-tab" data-pop="drop" role="tab" aria-selected="false">跌落提醒</button>
+                    <button type="button" class="fn-pop-tab" data-pop="rest" role="tab" aria-selected="false">久戴休息</button>
+                  </div>
+                  <div class="fn-pop-stage lg-glass" id="fnPopStage" role="tabpanel" aria-live="polite">
+                    <div class="fn-pop fn-pop--pair">
+                      <div class="fn-pop__mascot"><span class="fn-pop__case"><i class="fn-pop__eye"></i><i class="fn-pop__eye"></i><i class="fn-pop__mouth"></i></span><span class="fn-pop__ring"></span><span class="fn-pop__ring"></span></div>
+                      <h4>连上了</h4>
+                      <p class="fn-pop__sub">SE 2 Charm · 已与「我的手机」配对</p>
+                      <div class="fn-pop__bats">
+                        <div><span>左耳</span><i><s style="--w:92%"></s></i><b>92%</b></div>
+                        <div><span>右耳</span><i><s style="--w:90%"></s></i><b>90%</b></div>
+                        <div><span>充电盒</span><i><s style="--w:80%"></s></i><b>80%</b></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-            <div class="atlas-controls">
-              <div class="atlas-dots" id="atlasDots" role="tablist" aria-label="款式切换"></div>
-              <div class="atlas-arrows">
-                <button class="atlas-arrow lg-btn" id="atlasPrev" aria-label="上一款">‹</button>
-                <button class="atlas-arrow lg-btn" id="atlasNext" aria-label="下一款">›</button>
+                <div class="fn-compare">
+                  <div class="fn-compare__side fn-compare__side--before">
+                    <span class="fn-compare__tag">BEFORE <i>优化前</i></span>
+                    <p>系统弹窗只有一行「已连接」；电量只剩一个百分比，看不出满电还是将尽；切换、跌落全靠自己留意。</p>
+                  </div>
+                  <span class="fn-compare__arrow" aria-hidden="true">→</span>
+                  <div class="fn-compare__side fn-compare__side--after">
+                    <span class="fn-compare__tag">CHARM <i>优化后</i></span>
+                    <p>开盖即连，一只带表情的小盒回应你；左 / 右 / 盒三处电量并排可读；切换、跌落、久戴都有温柔提醒。</p>
+                  </div>
+                </div>
+
+                <ol class="fn-detail__list">
+                  <li class="fn-detail__item" style="--i:0"><span class="fn-detail__no">01</span><div><b>设备流转弹窗</b><p>跨设备切换轻盈弹出，连接状态一眼便知。</p></div></li>
+                  <li class="fn-detail__item" style="--i:1"><span class="fn-detail__no">02</span><div><b>电量提示弹窗</b><p>五格电量清晰可读，低电量温柔提醒。</p></div></li>
+                  <li class="fn-detail__item" style="--i:2"><span class="fn-detail__no">03</span><div><b>跌落提醒弹窗</b><p>疑似掉落即时推送位置，寻找不再慌张。</p></div></li>
+                  <li class="fn-detail__item" style="--i:3"><span class="fn-detail__no">04</span><div><b>连接成功弹窗</b><p>连接完成的瞬间，一句轻巧确认回应你的动作。</p></div></li>
+                  <li class="fn-detail__item" style="--i:4"><span class="fn-detail__no">05</span><div><b>久戴休息弹窗</b><p>佩戴过久建议休息，把关怀藏进每一次提醒。</p></div></li>
+                </ol>
               </div>
             </div>
-            <p class="atlas-hint">← 左右拖动浏览 · 点击卡片进入款式界面 →</p>
-           </div>
+          </article>
+        <article class="fn-card lg-glass" data-fn="butler" tabindex="0" role="button" aria-expanded="false" aria-label="智能管家，点击展开详情">
+            <div class="fn-cover">
+              <div class="fn-cover__no">02</div>
+              <div class="fn-art fn-art--butler" aria-hidden="true">
+                <div class="fn-timeline">
+                  <div class="fn-tl"><time>07:30</time><span>早安，新的一天</span></div>
+                  <div class="fn-tl"><time>08:00</time><span>晴 24° · 宜出行</span></div>
+                  <div class="fn-tl"><time>09:00</time><span>今日事项 ×3</span></div>
+                  <div class="fn-tl"><time>14:20</time><span>发现你喜欢的歌</span></div>
+                  <div class="fn-tl"><time>23:00</time><span>早点休息</span></div>
+                </div>
+              </div>
+              <div class="fn-card__bar">
+                <div class="fn-card__title"><h3>智能管家</h3><span>SMART BUTLER</span></div>
+                <span class="fn-card__more" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="fn-brief">
+              <p class="fn-brief__lede">戴上它，<br>一天都被照顾。</p>
+              <ul class="fn-brief__list">
+                <li><b>晨间问候。</b>专属问候语，为你开启新的一天。</li>
+                <li><b>天气与事项。</b>轻声播报天气，把日程记在耳边。</li>
+                <li><b>音乐与作息。</b>听到好歌与你分享，夜深提醒早休息。</li>
+              </ul>
+              <span class="fn-brief__hint">轻点卡片，展开全部细节 <i>↗</i></span>
+            </div>
+            <div class="fn-detail" aria-hidden="true">
+              <div class="fn-detail__inner">
+                <ol class="fn-detail__list">
+                  <li class="fn-detail__item" style="--i:0"><span class="fn-detail__no">01</span><div><b>晨间问候</b><p>每个清晨，一句问候开启新的一天。</p></div></li>
+                  <li class="fn-detail__item" style="--i:1"><span class="fn-detail__no">02</span><div><b>专属问候语</b><p>定制属于你的那句话，带着你的语气。</p></div></li>
+                  <li class="fn-detail__item" style="--i:2"><span class="fn-detail__no">03</span><div><b>当日天气</b><p>轻声告知天气温度，出门心里有数。</p></div></li>
+                  <li class="fn-detail__item" style="--i:3"><span class="fn-detail__no">04</span><div><b>事项备注</b><p>把当天事项记在耳边，重要安排不遗漏。</p></div></li>
+                  <li class="fn-detail__item" style="--i:4"><span class="fn-detail__no">05</span><div><b>音乐与作息提醒</b><p>好歌与你分享，夜深提醒早点休息。</p></div></li>
+                </ol>
+
+                <div class="fn-compare">
+                  <div class="fn-compare__side fn-compare__side--before">
+                    <span class="fn-compare__tag">BEFORE <i>优化前</i></span>
+                    <p>耳机只是被动发声的工具，戴上之后一片沉默；天气、日程、作息，都要你主动掏出手机确认。</p>
+                  </div>
+                  <span class="fn-compare__arrow" aria-hidden="true">→</span>
+                  <div class="fn-compare__side fn-compare__side--after">
+                    <span class="fn-compare__tag">CHARM <i>优化后</i></span>
+                    <p>清晨问候、专属问候语、当日天气、事项备注，到好歌分享与深夜作息提醒——一天都被轻轻照顾。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 03 产品线 / THE LINEUP -->
+    <section class="scene scene--feature scene--lineup" data-index="3" id="scene-3" style="--accent:#8fb9c9;--accent-soft:#dbe9ee">
+      <div class="scene-inner feature-inner lineup-inner">
+        <div class="feature-head">
+          <div class="theme-index"><span>02</span><i></i><span>THE PRODUCTS / THREE PIECES, ONE SYSTEM</span></div>
+          <h2 class="feature-en">THREE PIECES <span>ONE SYSTEM</span></h2>
+          <p class="feature-cn">三件配饰，构成一套佩戴语言。</p>
+          <p class="feature-desc">这是本店售卖的全部产品。点击任一产品，深入了解它的设计与工艺。</p>
+        </div>
+        <div class="lineup-grid">
+          <a class="lineup-card lg-glass" href="#scene-5">
+            <div class="lineup-card__no">01 / CASE</div>
+            <div class="lineup-card__media"><img src="assets/case_white_closed.web.png" alt="耳机保护壳"></div>
+            <div class="lineup-card__title"><h3>耳机保护壳</h3><span>PROTECTION CASE</span></div>
+            <p>为 FreeBuds SE 2 合身的透明铠甲，四色可选，日常防刮防摔。</p>
+            <div class="lineup-card__foot"><strong>¥ 19.9</strong><span>了解详情 ↗</span></div>
+          </a>
+          <a class="lineup-card lg-glass" href="#scene-4">
+            <div class="lineup-card__no">02 / CHARM</div>
+            <div class="lineup-card__media"><img src="assets/hook_order_silver_front.web.png" alt="耳挂配饰"></div>
+            <div class="lineup-card__title"><h3>耳挂配饰</h3><span>WEARABLE CHARM</span></div>
+            <p>四款设计主题，把耳机变成耳畔配饰，佩戴即防丢。</p>
+            <div class="lineup-card__foot"><strong>¥ 29.9</strong><span>了解详情 ↗</span></div>
+          </a>
+          <a class="lineup-card lg-glass" href="#scene-6">
+            <div class="lineup-card__no">03 / CHAIN</div>
+            <div class="lineup-card__media"><img src="assets/chain_worn_white.web.png" alt="流苏耳机链"></div>
+            <div class="lineup-card__title"><h3>流苏耳机链</h3><span>LANYARD CHAIN</span></div>
+            <p>系于耳机盒，斜挎或手持，让耳机始终相伴。</p>
+            <div class="lineup-card__foot"><strong>¥ 12.9</strong><span>了解详情 ↗</span></div>
+          </a>
+        </div>
+        <p class="lineup-note">以上均为配饰价格 · 适配 FreeBuds SE 2 · 不含耳机本体</p>
+      </div>
+    </section>
+
+    <!-- 04 耳挂配饰 / CHARM HOOK -->
+    <section class="scene scene--feature scene--atlas" data-index="4" id="scene-4" style="--accent:#8fb9c9;--accent-soft:#dbe9ee">
+      <a class="scene-back lg-btn" href="#scene-3" aria-label="返回产品界面"><span>←</span> 返回产品</a>
+      <div class="scene-inner feature-inner atlas-inner">
+        <div class="feature-head">
+          <div class="theme-index"><span>03</span><i></i><span>WEARABLE CHARM / FOUR THEMES</span></div>
+          <h2 class="feature-en">FOUR THEMES <span>ONE CHARM</span></h2>
+          <p class="feature-cn">把耳机，戴成耳畔的配饰。</p>
+          <p class="feature-desc">四款并列，一眼看全。点击任一款式，进入它的专属界面。</p>
+        </div>
+
+        <div class="atlas-body">
+        <!-- 四款并列画廊（图 + 中英名称 + 简介 + 价格，滚动错落入场，点击放大进入详情） -->
+        <div class="atlas-grid" id="atlasGrid">
+          <article class="atlas-tile" data-key="symbiosis" data-cn="共生" tabindex="0" role="button" aria-label="查看共生款详情" style="--i:0;--card-accent:#4a90b8;--card-soft:#d3e8f2;--card-deep:#2f6d92">
+            <div class="atlas-tile__media">
+              <span class="atlas-tile__no">01 / 04</span>
+              <img src="assets/hook_symbiosis_front.web.png" alt="共生款冰蓝藤蔓耳机挂">
+            </div>
+            <div class="atlas-tile__body">
+              <span class="atlas-tile__en">SYMBIOSIS</span>
+              <h3 class="atlas-tile__cn">共生</h3>
+              <p class="atlas-tile__line">冰蓝藤蔓 · 陶瓷白</p>
+              <p class="atlas-tile__desc">冰晶沿耳廓生长，让科技与自然在同一处呼吸。</p>
+              <div class="atlas-tile__foot"><span>点击进入 ↗</span><strong>¥29.9</strong></div>
+            </div>
+          </article>
+
+          <article class="atlas-tile" data-key="perception" data-cn="感知" tabindex="0" role="button" aria-label="查看感知款详情" style="--i:1;--card-accent:#c2568f;--card-soft:#f6dce9;--card-deep:#943a6b">
+            <div class="atlas-tile__media">
+              <span class="atlas-tile__no">02 / 04</span>
+              <img src="assets/hook_pink_front.web.png" alt="感知款镭射星芒耳机挂">
+            </div>
+            <div class="atlas-tile__body">
+              <span class="atlas-tile__en">PERCEPTION</span>
+              <h3 class="atlas-tile__cn">感知</h3>
+              <p class="atlas-tile__line">镭射星芒 · 香芋紫</p>
+              <p class="atlas-tile__desc">星芒在金属表面流动，触碰看不见的流动。</p>
+              <div class="atlas-tile__foot"><span>点击进入 ↗</span><strong>¥29.9</strong></div>
+            </div>
+          </article>
+
+          <article class="atlas-tile" data-key="order" data-cn="秩序" tabindex="0" role="button" aria-label="查看秩序款详情" style="--i:2;--card-accent:#3f7f96;--card-soft:#d6e8ec;--card-deep:#255c6e">
+            <div class="atlas-tile__media">
+              <span class="atlas-tile__no">03 / 04</span>
+              <img src="assets/hook_order_silver_front.web.png" alt="秩序款银色藤蔓耳机挂">
+            </div>
+            <div class="atlas-tile__body">
+              <span class="atlas-tile__en">ORDER</span>
+              <h3 class="atlas-tile__cn">秩序</h3>
+              <p class="atlas-tile__line">银色藤蔓 · 海岛蓝</p>
+              <p class="atlas-tile__desc">精确的弧度缠绕，锋芒之中自有法则。</p>
+              <div class="atlas-tile__foot"><span>点击进入 ↗</span><strong>¥29.9</strong></div>
+            </div>
+          </article>
+
+          <article class="atlas-tile" data-key="explore" data-cn="开拓" tabindex="0" role="button" aria-label="查看开拓款详情" style="--i:3;--card-accent:#3c4650;--card-soft:#d7dde2;--card-deep:#20272e">
+            <div class="atlas-tile__media">
+              <span class="atlas-tile__no">04 / 04</span>
+              <img src="assets/hook_explore_black_front.web.png" alt="开拓款黑色尖刺耳机挂">
+            </div>
+            <div class="atlas-tile__body">
+              <span class="atlas-tile__en">EXPLORE</span>
+              <h3 class="atlas-tile__cn">开拓</h3>
+              <p class="atlas-tile__line">黑色尖刺 · 曜石黑</p>
+              <p class="atlas-tile__desc">尖刺刺破寂静，向未知的星芒进发。</p>
+              <div class="atlas-tile__foot"><span>点击进入 ↗</span><strong>¥29.9</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 右侧防丢信息栏 -->
+        <aside class="atlas-aside">
+          <div class="hook-antiloss lg-glass">
+            <div class="hook-antiloss__tag">佩戴即防丢 · NIGHT-LOCK</div>
+            <div class="hook-antiloss__grid">
+              <div><b>一体连接</b><span>耳挂系于耳机，拆卸自如却始终相伴。</span></div>
+              <div><b>佩戴防丢</b><span>挂在耳廓，从源头化解掉落顾虑。</span></div>
+              <div><b>夜光找寻</b><span>夜晚落地，微光让你一眼找到。</span></div>
+            </div>
+          </div>
+          <div class="atlas-aside__note lg-glass">
+            <span class="atlas-aside__no">04 / THEMES</span>
+            <p>从共生到开拓，<br>四种姿态，一种佩戴语言。</p>
+            <span class="atlas-aside__hint">¥29.9 / 款 · 点击卡片了解 ↗</span>
+          </div>
+        </aside>
+        </div>
+
       </div>
 
       <!-- 款式详情子页面（点击卡片进入） -->
@@ -225,7 +445,7 @@
           <div class="atlas-detail__inner">
 
             <div class="atlas-detail__top">
-              <button class="atlas-detail__back lg-btn" id="atlasDetailBack"><span>←</span> 返回款式图鉴</button>
+              <button class="atlas-detail__back lg-btn" id="atlasDetailBack"><span>←</span> 返回四款款式</button>
               <span class="atlas-detail__pos" id="atlasDetailPos">01 / 04</span>
             </div>
 
@@ -327,11 +547,12 @@
       </div>
     </section>
 
-    <!-- 02 爆炸图 / 结构 -->
-    <section class="scene scene--feature scene--structure" data-index="3" id="scene-3" style="--accent:#86a8bd;--accent-soft:#dae5ec">
+    <!-- 05 耳机保护壳 / PROTECTION CASE -->
+    <section class="scene scene--feature scene--structure" data-index="5" id="scene-5" style="--accent:#8fb9c9;--accent-soft:#dbe9ee">
+      <a class="scene-back lg-btn" href="#scene-3" aria-label="返回产品界面"><span>←</span> 返回产品</a>
       <div class="scene-inner feature-inner">
         <div class="feature-head">
-          <div class="theme-index"><span>02</span><i></i><span>RE-ENGINEERED / INSIDE OUT</span></div>
+          <div class="theme-index"><span>04</span><i></i><span>PROTECTION CASE / INSIDE OUT</span></div>
           <h2 class="feature-en">THE CAPSULE <span>REDEFINED</span></h2>
           <p class="feature-cn">一枚耳机盒，重新学会被看见。</p>
           <p class="feature-desc">透明舱盖、五格呼吸灯、悬浮舱体。点击产品让结构逐层展开，读懂每一层设计。</p>
@@ -468,11 +689,55 @@
       </div>
     </section>
 
-    <!-- 03 搭配功能 -->
-    <section class="scene scene--feature scene--configure" data-index="4" id="scene-4" style="--accent:#9fb2c4;--accent-soft:#e2e8ee">
+    <!-- 06 耳机链 / LANYARD CHAIN -->
+    <section class="scene scene--feature scene--chain" data-index="6" id="scene-6" style="--accent:#9fb2c4;--accent-soft:#e2e8ee">
+      <a class="scene-back lg-btn" href="#scene-3" aria-label="返回产品界面"><span>←</span> 返回产品</a>
+      <div class="scene-inner feature-inner chain-inner">
+        <div class="feature-head">
+          <div class="theme-index"><span>05</span><i></i><span>LANYARD CHAIN / CARRY WITH GRACE</span></div>
+          <h2 class="feature-en">CARRY IT <span>WITH YOU</span></h2>
+          <p class="feature-cn">系住耳机，也完成造型。</p>
+          <p class="feature-desc">流苏耳机链，斜挎或手持，让耳机始终相伴。</p>
+        </div>
+        <div class="chain-layout">
+          <div class="chain-visual lg-glass">
+            <div class="chain-visual__halo" aria-hidden="true"></div>
+            <img src="assets/chain_worn_white.web.png" alt="流苏耳机链佩戴效果">
+          </div>
+          <div class="chain-info">
+            <div class="chain-info__lead"><h3>一条链，两种安心。</h3><p>把耳机挂在外套、背包或手腕上，随取随用，也不再担心随手放下就忘记。</p></div>
+            <ol class="chain-points">
+              <li><span>01</span><div><b>一体连接</b><p>链扣稳固连接耳机盒，取戴自如。</p></div></li>
+              <li><span>02</span><div><b>随行防丢</b><p>挂在身上，从源头减少遗失。</p></div></li>
+              <li><span>03</span><div><b>四色呼应</b><p>与耳机壳、耳挂同色成套。</p></div></li>
+            </ol>
+            <div class="chain-price"><span>流苏耳机链</span><strong>¥ 12.9</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 影像 / GALLERY -->
+    <section class="scene scene--wall" data-index="7" id="scene-7" style="--accent:#8fb9c9;--accent-soft:#dbe9ee">
+      <div class="scene-inner wall-inner">
+        <div class="feature-head wall-head">
+          <div class="theme-index"><span>06</span><i></i><span>GALLERY / IN MOTION</span></div>
+          <h2 class="feature-en">WORN IN <span>MOTION</span></h2>
+          <p class="feature-cn">佩戴于行，随心而动。</p>
+          <p class="feature-desc">每一个瞬间，都是一次表达。让画面缓缓流动。</p>
+        </div>
+        <div class="drift-wall" id="driftWall" aria-label="商品与模特滚动照片墙">
+          <!-- 由 app.js 生成漂移瓦片 -->
+        </div>
+        <div class="wall-hint"><span class="wall-hint__dot"></span> ALWAYS IN MOTION · 持续流动</div>
+      </div>
+    </section>
+
+    <!-- 08 搭配与支付 / CHECKOUT -->
+    <section class="scene scene--feature scene--configure" data-index="8" id="scene-8" style="--accent:#8fb9c9;--accent-soft:#dbe9ee">
       <div class="scene-inner feature-inner">
         <div class="feature-head">
-          <div class="theme-index"><span>03</span><i></i><span>CONFIGURATOR / MAKE IT YOURS</span></div>
+          <div class="theme-index"><span>07</span><i></i><span>CONFIGURATOR / MAKE IT YOURS</span></div>
           <h2 class="feature-en">BUILD YOUR <span>SIGNAL</span></h2>
           <p class="feature-cn">选择你的颜色与耳挂，让它成为独一无二的你。</p>
         </div>
@@ -527,9 +792,13 @@
               <div class="total-row"><span>耳挂配饰 · <b id="charmLine">秩序</b></span><span id="charmPrice">¥ 29.9</span></div>
               <div class="total-row" id="chainRow"><span>流苏耳机链</span><span id="chainPrice">¥ 12.9</span></div>
               <div class="total-row total-row--sum"><span id="sumLabel">三件组合到手价</span><strong id="totalPrice">¥ 49.9</strong></div>
+              <p class="total-disclaimer">以上均为配饰价格，适配 FreeBuds SE 2，不含耳机本体</p>
               <button class="save-btn lg-btn" id="saveBtn">
                 <span class="save-btn__icon">＋</span>
                 <span class="save-btn__label">保存这套搭配到衣橱</span>
+              </button>
+              <button class="checkout-btn lg-btn" id="checkoutBtn">
+                <span>去结算</span><span>↗</span>
               </button>
             </div>
           </div>
@@ -548,239 +817,56 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 04 功能 -->
-    <section class="scene scene--feature scene--function" data-index="5" id="scene-5" style="--accent:#7f8a95;--accent-soft:#d9dde0">
-      <div class="scene-inner feature-inner">
-        <div class="feature-head">
-          <div class="theme-index"><span>04</span><i></i><span>INTELLIGENCE / CARE IN EVERY MOMENT</span></div>
-          <h2 class="feature-en">SMART BY <span>INSTINCT</span></h2>
-          <p class="feature-cn">不止于听，让每一次佩戴都被照顾。</p>
-          <p class="feature-desc">轻点卡片，展开这项功能的更多细节。</p>
+        <div class="checkout-strip">
+          <div class="checkout-strip__price"><span>三件组合到手价</span><strong>¥ 49.9</strong><small>均为配饰价格 · 不含耳机本体</small></div>
+          <a href="#scene-8" class="checkout-strip__cta lg-btn" id="checkoutStripCta">立即结算 <span>↗</span></a>
         </div>
-
-        <div class="fn-deck" id="fnDeck">
-          <!-- 卡片 01 创意弹窗 -->
-          <article class="fn-card lg-glass" data-fn="popup" tabindex="0" role="button" aria-expanded="false" aria-label="创意弹窗，点击展开详情">
-            <div class="fn-cover">
-              <div class="fn-cover__no">01</div>
-              <div class="fn-art fn-art--popup" aria-hidden="true">
-                <div class="fn-orbit"><i></i><i></i><i></i></div>
-                <div class="fn-hub"><img src="assets/case_purple_closed.web.png" alt=""></div>
-                <div class="fn-bub fn-bub--a">设备切换 · 平板</div>
-                <div class="fn-bub fn-bub--b">电量 80%</div>
-                <div class="fn-bub fn-bub--c">检测到跌落</div>
-                <div class="fn-bub fn-bub--d">连接成功</div>
-                <div class="fn-bub fn-bub--e">该休息了</div>
-              </div>
-              <div class="fn-card__bar">
-                <div class="fn-card__title"><h3>创意弹窗</h3><span>CREATIVE POPUPS</span></div>
-                <span class="fn-card__more" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="fn-brief">
-              <p class="fn-brief__lede">每一次连接，<br>都有回应。</p>
-              <ul class="fn-brief__list">
-                <li><b>设备无缝流转。</b>跨手机、平板与电脑切换，状态一目了然。</li>
-                <li><b>电量与跌落提醒。</b>电量看得见，疑似掉落即时提示。</li>
-                <li><b>连接与关怀。</b>连接成功即确认，久戴提醒你稍作休息。</li>
-              </ul>
-              <span class="fn-brief__hint">轻点卡片，展开全部细节 <i>↗</i></span>
-            </div>
-            <div class="fn-detail" aria-hidden="true">
-              <div class="fn-detail__inner">
-                <div class="fn-pop-demo">
-                  <div class="fn-pop-demo__top">
-                    <span class="fn-pop-demo__label">弹窗演示</span>
-                    <span class="fn-pop-demo__en">CREATIVE POPUPS · LIVE</span>
-                  </div>
-                  <div class="fn-pop-tabs" role="tablist" aria-label="选择弹窗">
-                    <button type="button" class="fn-pop-tab is-active" data-pop="pair" role="tab" aria-selected="true">连接成功</button>
-                    <button type="button" class="fn-pop-tab" data-pop="switch" role="tab" aria-selected="false">设备切换</button>
-                    <button type="button" class="fn-pop-tab" data-pop="low" role="tab" aria-selected="false">低电量</button>
-                    <button type="button" class="fn-pop-tab" data-pop="drop" role="tab" aria-selected="false">跌落提醒</button>
-                    <button type="button" class="fn-pop-tab" data-pop="rest" role="tab" aria-selected="false">久戴休息</button>
-                  </div>
-                  <div class="fn-pop-stage lg-glass" id="fnPopStage" role="tabpanel" aria-live="polite">
-                    <div class="fn-pop fn-pop--pair">
-                      <div class="fn-pop__mascot"><span class="fn-pop__case"><i class="fn-pop__eye"></i><i class="fn-pop__eye"></i><i class="fn-pop__mouth"></i></span><span class="fn-pop__ring"></span><span class="fn-pop__ring"></span></div>
-                      <h4>连上了</h4>
-                      <p class="fn-pop__sub">SE 2 Charm · 已与「我的手机」配对</p>
-                      <div class="fn-pop__bats">
-                        <div><span>左耳</span><i><s style="--w:92%"></s></i><b>92%</b></div>
-                        <div><span>右耳</span><i><s style="--w:90%"></s></i><b>90%</b></div>
-                        <div><span>充电盒</span><i><s style="--w:80%"></s></i><b>80%</b></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="fn-compare">
-                  <div class="fn-compare__side fn-compare__side--before">
-                    <span class="fn-compare__tag">BEFORE <i>优化前</i></span>
-                    <p>系统弹窗只有一行「已连接」；电量只剩一个百分比，看不出满电还是将尽；切换、跌落全靠自己留意。</p>
-                  </div>
-                  <span class="fn-compare__arrow" aria-hidden="true">→</span>
-                  <div class="fn-compare__side fn-compare__side--after">
-                    <span class="fn-compare__tag">CHARM <i>优化后</i></span>
-                    <p>开盖即连，一只带表情的小盒回应你；左 / 右 / 盒三处电量并排可读；切换、跌落、久戴都有温柔提醒。</p>
-                  </div>
-                </div>
-
-                <ol class="fn-detail__list">
-                  <li class="fn-detail__item" style="--i:0"><span class="fn-detail__no">01</span><div><b>设备流转弹窗</b><p>跨设备切换轻盈弹出，连接状态一眼便知。</p></div></li>
-                  <li class="fn-detail__item" style="--i:1"><span class="fn-detail__no">02</span><div><b>电量提示弹窗</b><p>五格电量清晰可读，低电量温柔提醒。</p></div></li>
-                  <li class="fn-detail__item" style="--i:2"><span class="fn-detail__no">03</span><div><b>跌落提醒弹窗</b><p>疑似掉落即时推送位置，寻找不再慌张。</p></div></li>
-                  <li class="fn-detail__item" style="--i:3"><span class="fn-detail__no">04</span><div><b>连接成功弹窗</b><p>连接完成的瞬间，一句轻巧确认回应你的动作。</p></div></li>
-                  <li class="fn-detail__item" style="--i:4"><span class="fn-detail__no">05</span><div><b>久戴休息弹窗</b><p>佩戴过久建议休息，把关怀藏进每一次提醒。</p></div></li>
-                </ol>
-              </div>
-            </div>
-          </article>
-
-          <!-- 卡片 02 智能管家 -->
-          <article class="fn-card lg-glass" data-fn="butler" tabindex="0" role="button" aria-expanded="false" aria-label="智能管家，点击展开详情">
-            <div class="fn-cover">
-              <div class="fn-cover__no">02</div>
-              <div class="fn-art fn-art--butler" aria-hidden="true">
-                <div class="fn-timeline">
-                  <div class="fn-tl"><time>07:30</time><span>早安，新的一天</span></div>
-                  <div class="fn-tl"><time>08:00</time><span>晴 24° · 宜出行</span></div>
-                  <div class="fn-tl"><time>09:00</time><span>今日事项 ×3</span></div>
-                  <div class="fn-tl"><time>14:20</time><span>发现你喜欢的歌</span></div>
-                  <div class="fn-tl"><time>23:00</time><span>早点休息</span></div>
-                </div>
-              </div>
-              <div class="fn-card__bar">
-                <div class="fn-card__title"><h3>智能管家</h3><span>SMART BUTLER</span></div>
-                <span class="fn-card__more" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="fn-brief">
-              <p class="fn-brief__lede">戴上它，<br>一天都被照顾。</p>
-              <ul class="fn-brief__list">
-                <li><b>晨间问候。</b>专属问候语，为你开启新的一天。</li>
-                <li><b>天气与事项。</b>轻声播报天气，把日程记在耳边。</li>
-                <li><b>音乐与作息。</b>听到好歌与你分享，夜深提醒早休息。</li>
-              </ul>
-              <span class="fn-brief__hint">轻点卡片，展开全部细节 <i>↗</i></span>
-            </div>
-            <div class="fn-detail" aria-hidden="true">
-              <div class="fn-detail__inner">
-                <ol class="fn-detail__list">
-                  <li class="fn-detail__item" style="--i:0"><span class="fn-detail__no">01</span><div><b>晨间问候</b><p>每个清晨，一句问候开启新的一天。</p></div></li>
-                  <li class="fn-detail__item" style="--i:1"><span class="fn-detail__no">02</span><div><b>专属问候语</b><p>定制属于你的那句话，带着你的语气。</p></div></li>
-                  <li class="fn-detail__item" style="--i:2"><span class="fn-detail__no">03</span><div><b>当日天气</b><p>轻声告知天气温度，出门心里有数。</p></div></li>
-                  <li class="fn-detail__item" style="--i:3"><span class="fn-detail__no">04</span><div><b>事项备注</b><p>把当天事项记在耳边，重要安排不遗漏。</p></div></li>
-                  <li class="fn-detail__item" style="--i:4"><span class="fn-detail__no">05</span><div><b>音乐与作息提醒</b><p>好歌与你分享，夜深提醒早点休息。</p></div></li>
-                </ol>
-
-                <div class="fn-compare">
-                  <div class="fn-compare__side fn-compare__side--before">
-                    <span class="fn-compare__tag">BEFORE <i>优化前</i></span>
-                    <p>耳机只是被动发声的工具，戴上之后一片沉默；天气、日程、作息，都要你主动掏出手机确认。</p>
-                  </div>
-                  <span class="fn-compare__arrow" aria-hidden="true">→</span>
-                  <div class="fn-compare__side fn-compare__side--after">
-                    <span class="fn-compare__tag">CHARM <i>优化后</i></span>
-                    <p>清晨问候、专属问候语、当日天气、事项备注，到好歌分享与深夜作息提醒——一天都被轻轻照顾。</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 卡片 03 防丢耳挂 -->
-          <article class="fn-card lg-glass" data-fn="antiloss" tabindex="0" role="button" aria-expanded="false" aria-label="防丢耳挂，点击展开详情">
-            <div class="fn-cover">
-              <div class="fn-cover__no">03</div>
-              <div class="fn-art fn-art--antiloss" aria-hidden="true">
-                <div class="fn-glow"><i></i><i></i><i></i></div>
-                <img src="assets/hook_pink_front.web.png" alt="">
-                <span class="fn-art__ear">NIGHT · GLOW</span>
-              </div>
-              <div class="fn-card__bar">
-                <div class="fn-card__title"><h3>防丢耳挂</h3><span>NIGHT-LOCK CHARM</span></div>
-                <span class="fn-card__more" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="fn-brief">
-              <p class="fn-brief__lede">戴上，<br>就不怕丢。</p>
-              <ul class="fn-brief__list">
-                <li><b>一体连接。</b>耳挂系于耳机，拆卸自如却始终相伴。</li>
-                <li><b>佩戴防丢。</b>挂在耳廓，从源头化解掉落顾虑。</li>
-                <li><b>夜光找寻。</b>夜晚落地，微光让你一眼找到。</li>
-              </ul>
-              <span class="fn-brief__hint">轻点卡片，展开全部细节 <i>↗</i></span>
-            </div>
-            <div class="fn-detail" aria-hidden="true">
-              <div class="fn-detail__inner">
-                <ol class="fn-detail__list">
-                  <li class="fn-detail__item" style="--i:0"><span class="fn-detail__no">01</span><div><b>一体化连接</b><p>耳挂系于耳机，拆卸自如却始终相伴。</p></div></li>
-                  <li class="fn-detail__item" style="--i:1"><span class="fn-detail__no">02</span><div><b>佩戴即防丢</b><p>挂在耳廓，从源头化解掉落顾虑。</p></div></li>
-                  <li class="fn-detail__item" style="--i:2"><span class="fn-detail__no">03</span><div><b>夜光找寻</b><p>夜晚落地，凭微光一眼找到。</p></div></li>
-                </ol>
-
-                <div class="fn-compare">
-                  <div class="fn-compare__side fn-compare__side--before">
-                    <span class="fn-compare__tag">BEFORE <i>优化前</i></span>
-                    <p>白色耳机掉在白色地面，是最常见的丢失方式；夜里落地，更是只能趴在地上摸索寻找。</p>
-                  </div>
-                  <span class="fn-compare__arrow" aria-hidden="true">→</span>
-                  <div class="fn-compare__side fn-compare__side--after">
-                    <span class="fn-compare__tag">CHARM <i>优化后</i></span>
-                    <p>三层办法：显眼的颜色、夜里会亮、根本不落地。耳挂系于耳机挂在耳廓，从源头化解掉落顾虑。</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 尾声 -->
-    <section class="scene scene--outro" data-index="6" id="scene-6" style="--accent:#8fb9c9;--accent-soft:#dbe9ee">
-      <div class="scene-inner outro-inner">
-        <p class="eyebrow"><span class="line"></span> THE CHARM COLLECTION <span class="dot">·</span> 01—04</p>
-        <h2 class="outro-title">佩戴，<br>即表达。</h2>
-        <p class="outro-en">WEAR YOUR ATTITUDE.</p>
-        <div class="outro-grid" id="outroGrid">
-          <div class="outro-item"><img src="assets/case_white_closed.web.png" alt="共生"><span>01 共生</span></div>
-          <div class="outro-item"><img src="assets/case_purple_closed.web.png" alt="感知"><span>02 感知</span></div>
-          <div class="outro-item"><img src="assets/case_blue_closed.web.png" alt="秩序"><span>03 秩序</span></div>
-          <div class="outro-item"><img src="assets/case_black_closed.web.png" alt="开拓"><span>04 开拓</span></div>
-        </div>
-        <a href="#scene-0" class="outro-cta lg-btn">回到序章 <span>↑</span></a>
-      </div>
-      <footer class="footer">
-        <span>HUAWEI FreeBuds SE 2 · CHARM COLLECTION</span>
-        <span>共生 · 感知 · 秩序 · 开拓</span>
-      </footer>
-    </section>
-
-    <!-- 07 滚动照片墙 / DRIFT WALL -->
-    <section class="scene scene--wall" data-index="7" id="scene-7" style="--accent:#8fb9c9;--accent-soft:#dbe9ee">
-      <div class="scene-inner wall-inner">
-        <div class="feature-head wall-head">
-          <div class="theme-index"><span>05</span><i></i><span>GALLERY / IN MOTION</span></div>
-          <h2 class="feature-en">WORN IN <span>MOTION</span></h2>
-          <p class="feature-cn">佩戴于行，随心而动。</p>
-          <p class="feature-desc">每一个瞬间，都是一次表达。让画面缓缓流动。</p>
-        </div>
-        <div class="drift-wall" id="driftWall" aria-label="商品与模特滚动照片墙">
-          <!-- 由 app.js 生成漂移瓦片 -->
-        </div>
-        <div class="wall-hint"><span class="wall-hint__dot"></span> ALWAYS IN MOTION · 持续流动</div>
+        <footer class="footer footer--inline">
+          <span>HUAWEI FreeBuds SE 2 · CHARM COLLECTION</span>
+          <span>共生 · 感知 · 秩序 · 开拓</span>
+        </footer>
       </div>
     </section>
 
   </div>
 </main>
 
+<!-- 站内模拟结账弹层 -->
+<div class="checkout-modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+  <div class="checkout-modal__backdrop" data-checkout-close></div>
+  <div class="checkout-modal__card lg-glass" role="document">
+    <button class="checkout-modal__close lg-btn" type="button" data-checkout-close aria-label="关闭结算">×</button>
+    <div class="checkout-modal__state" id="checkoutState">
+      <div class="checkout-modal__head">
+        <span class="checkout-modal__eyebrow">SECURE CHECKOUT · 站内演示</span>
+        <h3 id="checkoutModalTitle">确认你的搭配</h3>
+        <p>以下是本次选购的配饰清单，确认后即可完成模拟下单。</p>
+      </div>
+      <ul class="checkout-modal__list" id="checkoutList"></ul>
+      <div class="checkout-modal__sum"><span>应付总额</span><strong id="checkoutTotal">¥ 49.9</strong></div>
+      <p class="checkout-modal__note">演示环境 · 不会产生真实支付 · 配饰价格不含耳机本体</p>
+      <button class="checkout-modal__pay lg-btn" type="button" id="checkoutConfirm">确认支付 <span>↗</span></button>
+    </div>
+    <div class="checkout-modal__done" id="checkoutDone" hidden>
+      <div class="checkout-modal__tick">✓</div>
+      <h3>下单成功</h3>
+      <p>感谢你的选购，这是一笔站内演示订单。<br>真实购买请前往华为商城选购耳机本体。</p>
+      <a class="checkout-modal__vmall lg-btn" href="https://item.vmall.com/product/comdetail/index.html?prdId=10086459091537" target="_blank" rel="noopener noreferrer">前往华为商城 <span>↗</span></a>
+      <button class="checkout-modal__again" type="button" data-checkout-close>继续浏览</button>
+    </div>
+  </div>
+</div>
+
 <script src="app.js"></script>
 <script src="particle.js"></script>
+<script>
+  // 注册 Service Worker（仅在支持的浏览器、安全上下文下生效；失败不影响站点）
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>
